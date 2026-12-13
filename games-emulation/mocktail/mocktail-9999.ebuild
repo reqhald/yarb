@@ -53,14 +53,13 @@ BDEPEND="
 "
 
 PATCHES=(
-        "${FILESDIR}/bionic-abi-exports-fortify0.patch"
+	"${FILESDIR}/bionic-abi-exports-fortify0.patch"
 )
-
 
 src_prepare () {
 	sed -i \
-    's|add_subdirectory(third_party/Vulkan-Headers EXCLUDE_FROM_ALL)|find_package(VulkanHeaders CONFIG REQUIRED)|' \
-    CMakeLists.txt || exit 1
+		's|add_subdirectory(third_party/Vulkan-Headers EXCLUDE_FROM_ALL)|find_package(VulkanHeaders CONFIG REQUIRED)|' \
+		CMakeLists.txt || exit 1
 	cmake_src_prepare
 }
 

@@ -596,4 +596,3 @@ pkg_postinst() {
 	optfeature_header
 	optfeature "AVIF, HEIF and JpegXL image support" kde-frameworks/kimageformats:6[avif,heif,jpegxl]
 }
-

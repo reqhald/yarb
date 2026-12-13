@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{9..14} )
+PYTHON_COMPAT=( python3_{9..15} )
 inherit distutils-r1 pypi
 
 DESCRIPTION="Rofi frontend for Bitwarden"
@@ -13,10 +13,9 @@ HOMEPAGE="
 	https://pypi.org/project/rofi-rbw/
 "
 
-SLOT="0"
 LICENSE="MIT"
-KEYWORDS="~amd64 ~x86"
-IUSE=""
+SLOT="0"
+KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-lang/python-exec-2
@@ -25,7 +24,6 @@ RDEPEND="
 	>=app-admin/rbw-1.14
 "
 
-DEPEND=""
 BDEPEND="
 	dev-python/hatch-vcs
 	dev-python/hatchling

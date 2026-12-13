@@ -95,7 +95,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 DEPEND="
-	!net-misc/zsync:=
+	!net-misc/zsync
 "
 RDEPEND="${DEPEND}"
 
@@ -103,4 +103,3 @@ src_install() {
 	cargo_src_install
 	dosym zsync /usr/bin/zsync-rs
 }
-

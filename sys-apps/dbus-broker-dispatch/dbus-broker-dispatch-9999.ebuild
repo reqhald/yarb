@@ -108,4 +108,3 @@ pkg_postinst() {
 		einfo "into the user's writable service directory before enabling it."
 	fi
 }
-

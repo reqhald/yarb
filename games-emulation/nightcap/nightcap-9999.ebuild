@@ -14,7 +14,7 @@ if [[ ${PV} == *9999* ]]; then
 	EGIT_SUBMODULES=( third_party/libjnivm third_party/Vulkan-Headers )
 else
 	# I don't want to maintain stable releases
-	SRC_URI="https://github.com/komaruworld/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+	SRC_URI="https://github.com/CoderDayton/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 	KEYWORDS="~amd64"
 fi
 
@@ -54,14 +54,13 @@ BDEPEND="
 "
 
 PATCHES=(
-        "${FILESDIR}/bionic-abi-exports-fortify0.patch"
+	"${FILESDIR}/bionic-abi-exports-fortify0.patch"
 )
-
 
 src_prepare () {
 	sed -i \
-    's|add_subdirectory(third_party/Vulkan-Headers EXCLUDE_FROM_ALL)|find_package(VulkanHeaders CONFIG REQUIRED)|' \
-    CMakeLists.txt || exit 1
+		's|add_subdirectory(third_party/Vulkan-Headers EXCLUDE_FROM_ALL)|find_package(VulkanHeaders CONFIG REQUIRED)|' \
+		CMakeLists.txt || exit 1
 	cmake_src_prepare
 }
 

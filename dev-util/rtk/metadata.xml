@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<use>
+		<flag name="engine">Link the rtk-engine compression core, which is BUSL-1.1 with an Additional Use Grant; USE=-engine builds the Apache-2.0-only edition without it</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">rtk-ai/rtk</remote-id>
+	</upstream>
+</pkgmetadata>

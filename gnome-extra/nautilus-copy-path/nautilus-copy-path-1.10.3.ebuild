@@ -3,8 +3,6 @@
 
 EAPI=8
 
-inherit gnome2-utils
-
 DESCRIPTION="Configurable extension for Nautilus to copy path, URI, name or content"
 HOMEPAGE="https://github.com/chr314/nautilus-copy-path"
 SRC_URI="https://github.com/chr314/nautilus-copy-path/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
@@ -18,12 +16,12 @@ RDEPEND="
 "
 
 src_install() {
-        local extdir=/usr/share/nautilus-python/extensions
-        insinto "${extdir}"
-        doins nautilus-copy-path.py
-        insinto "${extdir}/nautilus-copy-path"
-        doins nautilus_copy_path.py translation.py config.json
-        insinto "${extdir}/nautilus-copy-path/translations"
-        doins translations/*.json
-        einstalldocs
+	local extdir=/usr/share/nautilus-python/extensions
+	insinto "${extdir}"
+	doins nautilus-copy-path.py
+	insinto "${extdir}/nautilus-copy-path"
+	doins nautilus_copy_path.py translation.py config.json
+	insinto "${extdir}/nautilus-copy-path/translations"
+	doins translations/*.json
+	einstalldocs
 }

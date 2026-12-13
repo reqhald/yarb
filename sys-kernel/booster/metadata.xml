@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-    <use>
-        <flag name="kernel-install">
-	Install the Booster kernel-install plugin
-        </flag>
-    </use>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<use>
+		<flag name="kernel-install">Install the Booster kernel-install plugin</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">anatol/booster</remote-id>
+	</upstream>
 </pkgmetadata>

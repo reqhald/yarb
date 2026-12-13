@@ -297,4 +297,3 @@ BDEPEND="
 	dev-libs/glib:2
 	virtual/pkgconfig
 "
-

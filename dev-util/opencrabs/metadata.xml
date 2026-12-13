@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<!-- add your own maintainer entry here -->
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
 	<upstream>
 		<remote-id type="github">opencrabs/opencrabs</remote-id>
 	</upstream>
@@ -14,7 +17,6 @@
 		<flag name="pdf">Pull in app-text/poppler so pdftoppm can render scanned PDFs for the vision pipeline</flag>
 		<flag name="rtk">Build the rtk bash-output token filter and depend on dev-util/rtk (without it the feature stays off; upstream otherwise downloads the rtk binary from GitHub on first use)</flag>
 		<flag name="slack">Build the Slack channel support (Socket Mode)</flag>
-		<flag name="system-ggml">Link the embedding engine against sci-misc/llama-cpp (system ggml); with -system-ggml the vendored copy is compiled in and needs llvm-runtimes/openmp</flag>
 		<flag name="telegram">Build the Telegram bot channel (teloxide)</flag>
 		<flag name="telegram-userbot">Build the experimental Telegram MTProto userbot (implies telegram)</flag>
 		<flag name="trello">Build the Trello integration support</flag>

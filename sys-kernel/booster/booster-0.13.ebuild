@@ -62,7 +62,5 @@ src_install() {
 
 pkg_postinst() {
 	optfeature "emergency shell at boot time" sys-apps/busybox[static]
-	optfeature "clevis Yubikey challenge-response support" sys-auth/yubikey-personalization-gui
 	optfeature "systemd-cryptenroll with FIDO2" sys-apps/systemd[fido2]
 }
-

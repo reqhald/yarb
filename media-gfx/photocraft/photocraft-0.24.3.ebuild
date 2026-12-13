@@ -1012,25 +1012,25 @@ RESTRICT="!test? ( test )"
 
 # apps/photocraft does not depend on the open crate. gui still needs xdg-open.
 RDEPEND="
-        gui? (
-                sys-apps/dbus
-                x11-misc/xdg-utils
-                media-libs/libglvnd
-                media-libs/vulkan-loader
-                x11-libs/libxkbcommon
-                portal? ( sys-apps/xdg-desktop-portal )
-                !portal? ( gnome-extra/zenity )
-        )
-        X? (
-                x11-libs/libX11
-                x11-libs/libXcursor
-                x11-libs/libXi
-                x11-libs/libXrandr
-                x11-libs/libxkbcommon[X]
-        )
-        wayland? (
-                dev-libs/wayland
-        )
+	gui? (
+		sys-apps/dbus
+		x11-misc/xdg-utils
+		media-libs/libglvnd
+		media-libs/vulkan-loader
+		x11-libs/libxkbcommon
+		portal? ( sys-apps/xdg-desktop-portal )
+		!portal? ( gnome-extra/zenity )
+	)
+	X? (
+		x11-libs/libX11
+		x11-libs/libXcursor
+		x11-libs/libXi
+		x11-libs/libXrandr
+		x11-libs/libxkbcommon[X]
+	)
+	wayland? (
+		dev-libs/wayland
+	)
 "
 
 DEPEND="${RDEPEND}"
@@ -1057,51 +1057,51 @@ src_prepare() {
 }
 
 src_compile() {
-        local -a pkgs=()
-        use gui && pkgs+=( -p photocraft )
-        use cli && pkgs+=( -p photocraft-cli )
-        cargo_src_compile "${pkgs[@]}"
+	local -a pkgs=()
+	use gui && pkgs+=( -p photocraft )
+	use cli && pkgs+=( -p photocraft-cli )
+	cargo_src_compile "${pkgs[@]}"
 }
 
 src_test() {
-        # cargo_src_test would forward a package selection and drop the library crates.
-        cargo_src_test --workspace --exclude photocraft-web --exclude xtask
+	# cargo_src_test would forward a package selection and drop the library crates.
+	cargo_src_test --workspace --exclude photocraft-web --exclude xtask
 }
 
 src_install() {
-        # cargo install rejects -p. src_compile already built the selected bins.
-        use gui && dobin "$(cargo_target_dir)/photocraft"
-        use cli && dobin "$(cargo_target_dir)/photocraft-cli"
+	# cargo install rejects -p. src_compile already built the selected bins.
+	use gui && dobin "$(cargo_target_dir)/photocraft"
+	use cli && dobin "$(cargo_target_dir)/photocraft-cli"
 
 		use gui && QA_FLAGS_IGNORED+=" usr/bin/photocraft"
 		use cli && QA_FLAGS_IGNORED+=" usr/bin/photocraft-cli"
 
-        if use gui; then
-                domenu packaging/linux/ai.storyteller.photocraft.desktop
-                insinto /usr/share/mime/packages
-                newins packaging/linux/ai.storyteller.photocraft.mime.xml \
-                        ai.storyteller.photocraft.xml
+	if use gui; then
+		domenu packaging/linux/ai.storyteller.photocraft.desktop
+		insinto /usr/share/mime/packages
+		newins packaging/linux/ai.storyteller.photocraft.mime.xml \
+			ai.storyteller.photocraft.xml
 
-                local rel_date
-                if [[ -n ${SOURCE_DATE_EPOCH} ]]; then
-                        rel_date=$(date -u -d "@${SOURCE_DATE_EPOCH}" +%Y-%m-%d) || die
-                else
-                        rel_date=$(date -u +%Y-%m-%d) || die
-                fi
-                sed -e "s/@VERSION@/${PV}/g" -e "s/@DATE@/${rel_date}/g" \
-                        packaging/linux/ai.storyteller.photocraft.metainfo.xml.in \
-                        > "${T}"/ai.storyteller.photocraft.metainfo.xml || die
-                insinto /usr/share/metainfo
-                doins "${T}"/ai.storyteller.photocraft.metainfo.xml
+		local rel_date
+		if [[ -n ${SOURCE_DATE_EPOCH} ]]; then
+			rel_date=$(date -u -d "@${SOURCE_DATE_EPOCH}" +%Y-%m-%d) || die
+		else
+			rel_date=$(date -u +%Y-%m-%d) || die
+		fi
+		sed -e "s/@VERSION@/${PV}/g" -e "s/@DATE@/${rel_date}/g" \
+			packaging/linux/ai.storyteller.photocraft.metainfo.xml.in \
+			> "${T}"/ai.storyteller.photocraft.metainfo.xml || die
+		insinto /usr/share/metainfo
+		doins "${T}"/ai.storyteller.photocraft.metainfo.xml
 
-                local sz
-                for sz in 16 24 32 48 64 128 256 512; do
-                        doicon -s "${sz}" \
-                                "assets/app-icon/hicolor/${sz}x${sz}/apps/ai.storyteller.photocraft.png"
-                done
-                doicon -s scalable \
-                        assets/app-icon/hicolor/scalable/apps/ai.storyteller.photocraft.svg
-        fi
+		local sz
+		for sz in 16 24 32 48 64 128 256 512; do
+			doicon -s "${sz}" \
+				"assets/app-icon/hicolor/${sz}x${sz}/apps/ai.storyteller.photocraft.png"
+		done
+		doicon -s scalable \
+			assets/app-icon/hicolor/scalable/apps/ai.storyteller.photocraft.svg
+	fi
 
 		einstalldocs
 }

@@ -82,7 +82,7 @@ RUST_MIN_VER="1.94.0"
 
 inherit cargo cmake flag-o-matic
 
-DESCRIPTION="Open-source modding framework for creating and managing Steam Client themes and plugins."
+DESCRIPTION="Open-source modding framework for Steam Client themes and plugins"
 HOMEPAGE="https://steambrew.app/"
 
 MY_PV="${PV//_beta/-beta.}"
@@ -111,7 +111,7 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	sys-libs/minizip-ng
 	net-misc/curl
-	sys-libs/zlib
+	virtual/zlib
 	x11-libs/libXtst
 "
 DEPEND="${RDEPEND}"

@@ -254,7 +254,7 @@ RUST_MIN_VER="1.93"
 DESCRIPTION="Simple adwaita music player, developed on relm4 and gst-rs"
 HOMEPAGE="https://codeberg.org/M23Snezhok/Vinyl"
 SRC_URI="
-	https://codeberg.org/M23Snezhok/Vinyl/archive/v${PV}.tar.gz
+	https://codeberg.org/M23Snezhok/Vinyl/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	${CARGO_CRATE_URIS}
 "
 S="${WORKDIR}/${PN}"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<use>
+		<flag name="seccomp">Enable the seccomp sandbox (sys-libs/libseccomp)</flag>
+		<flag name="wayland">Enable Wayland security context support</flag>
+		<flag name="test">Build the test suite</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">kem-a/AppManager</remote-id>
+	</upstream>
+</pkgmetadata>

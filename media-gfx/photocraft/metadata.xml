@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<use>
+		<flag name="gui">Build the graphical application</flag>
+		<flag name="cli">Build the photocraft-cli command-line tool</flag>
+		<flag name="portal">Use xdg-desktop-portal for file selection instead of gnome-extra/zenity</flag>
+		<flag name="X">Enable the X11 backend</flag>
+		<flag name="wayland">Enable the Wayland backend</flag>
+		<flag name="test">Build and run the test suite</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">storytold/photocraft</remote-id>
+	</upstream>
+</pkgmetadata>

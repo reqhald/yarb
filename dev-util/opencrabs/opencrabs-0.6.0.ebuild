@@ -1336,7 +1336,7 @@ CRATES="
 
 RUST_MIN_VER="1.98.1"
 
-inherit cargo desktop optfeature xdg
+inherit cargo desktop xdg
 
 DESCRIPTION="The all-in-one AI agent"
 HOMEPAGE="https://opencrabs.com/ https://github.com/opencrabs/opencrabs"
@@ -1354,13 +1354,12 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="browser +code-graph discord local-stt local-tts +pdf rtk slack sound system-ggml telegram telegram-userbot trello whatsapp gui"
+IUSE="browser +code-graph discord local-stt local-tts +pdf rtk slack sound telegram telegram-userbot trello whatsapp gui"
 
 RDEPEND="
 	>=dev-db/sqlite-3.53.2:3
 	>=dev-libs/openssl-3.0:=
-	!system-ggml? ( llvm-runtimes/openmp )
-	system-ggml? ( <sci-misc/llama-cpp-0.8 )
+	llvm-runtimes/openmp
 	gui? (
 		media-libs/freetype
 		media-libs/vulkan-loader
@@ -1376,7 +1375,7 @@ DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-build/cmake
 	llvm-core/clang
-	!system-ggml? ( llvm-runtimes/openmp )
+	llvm-runtimes/openmp
 	virtual/pkgconfig
 "
 
@@ -1384,13 +1383,6 @@ src_prepare() {
 	default
 	# rustup-only construct; distro toolchain ignores it
 	rm rust-toolchain.toml || die
-	if use system-ggml; then
-		# link the embedding engine against sci-misc/llama-cpp instead of
-		# vendored ggml; needs a system ggml matching the crate's vendored API
-		# (0.8.0 is too new: 9-arg ggml_ssm_scan vs vendored 8-arg)
-		sed -e 's/^llama-cpp-2 = "0.1.137"$/llama-cpp-2 = { version = "0.1.137", features = ["system-ggml"] }/' \
-			-i Cargo.toml || die
-	fi
 }
 
 src_configure() {
@@ -1414,13 +1406,8 @@ src_configure() {
 	# system sqlite over rusqlite's bundled pin; floor >= 3.53.2 per upstream's pin comment
 
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
-	if use system-ggml; then
-		# guru installs llama-cpp into private paths
-		export CMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH:+${CMAKE_PREFIX_PATH}:}/usr/lib64/llama.cpp/cmake"
-	else
-		# -lgomp is hardcoded but clang emits __kmpc_* (libomp) symbols
-		export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-lomp"
-	fi
+	# -lgomp is hardcoded but clang emits __kmpc_* (libomp) symbols
+	export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-lomp"
 	cargo_src_configure --no-default-features
 }
 
@@ -1434,7 +1421,6 @@ src_install() {
 
 pkg_postinst() {
 	use gui && xdg_icon_cache_update
-
 
 	elog
 	elog "The browser tool drives any Chromium-based browser over CDP (Firefox"

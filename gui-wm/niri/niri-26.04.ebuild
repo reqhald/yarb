@@ -18,10 +18,11 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/niri-wm/niri.git"
 else
+	MY_LDINFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
 	SRC_URI="
 		https://github.com/niri-wm/niri/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 		https://github.com/niri-wm/niri/releases/download/v${PV}/${P}-vendored-dependencies.tar.xz
-		https://github.com/Smithay/libdisplay-info-rs/archive/a2890463af474e4ec3f0037d54d53caba2b9f38b.tar.gz -> libdisplay-info-rs-pr21.tar.gz
+		https://github.com/Smithay/libdisplay-info-rs/archive/${MY_LDINFO_COMMIT}.tar.gz -> libdisplay-info-rs-pr21.tar.gz
 		${CARGO_CRATE_URIS}
 	"
 	KEYWORDS="~amd64"
@@ -180,5 +181,4 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
-	optfeature "Terminal" "x11-terms/alacritty"
 }
