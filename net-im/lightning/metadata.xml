@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>foo@example.com</email>
+		<name>reqhald</name>
+	</maintainer>
+	<longdescription>
+		Lightning is a native desktop Matrix client: Qt 6 / QML interface with
+		C++20 for the application layer, and the official matrix-rust-sdk for
+		synchronisation, timelines, end-to-end encryption and media. Not
+		Electron, not a web view, not a fork of another client. MatrixRTC group
+		calls with audio, camera and screen sharing that interoperate with
+		Element Call.
+	</longdescription>
+	<use>
+		<flag name="deepfilter">
+			Enable the vendored DeepFilterNet neural noise suppressor for
+			outgoing call audio (Settings - Experimental)
+		</flag>
+		<flag name="rnnoise">
+			Link against system RNNoise (<pkg>media-libs/rnnoise</pkg>) for
+			outgoing call noise suppression instead of the vendored copy
+		</flag>
+		<flag name="keyring">
+			Store Matrix secrets in the system keyring via
+			<pkg>app-crypt/libsecret</pkg>
+		</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">Mizerd/lightning</remote-id>
+		<bugs-to>https://github.com/Mizerd/lightning/issues</bugs-to>
+		<changelog>https://www.lightning-matrix.org/</changelog>
+		<doc>https://github.com/Mizerd/lightning/tree/main/docs</doc>
+	</upstream>
+</pkgmetadata>

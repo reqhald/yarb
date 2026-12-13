@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<use>
+		<flag name="browser">Browser automation tool (Go build tag browser). Needs a Chromium-family browser at runtime.</flag>
+		<flag name="cli">Interactive console TUI (Go build tag cli).</flag>
+		<flag name="cron">Scheduler subsystem: cron jobs and one-shot reminders (Go build tag scheduler).</flag>
+		<flag name="memory">Memory subagent and memory hooks (Go build tag memory).</flag>
+		<flag name="metrics">Prometheus metrics endpoint (Go build tag metrics).</flag>
+		<flag name="pachca">Pachca gateway channel (Go build tag gateway.pachca).</flag>
+		<flag name="server">HTTP server: OpenAI-compatible API, auth and the event hub (Go build tag http). Not needed for the CLI or for calling model providers.</flag>
+		<flag name="swarm">Swarm node relay (Go build tag swarm).</flag>
+		<flag name="telegram">Telegram gateway channel (Go build tag gateway.telegram).</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">coddy-project/coddy-agent</remote-id>
+		<bugs-to>https://github.com/coddy-project/coddy-agent/issues</bugs-to>
+		<changelog>https://github.com/coddy-project/coddy-agent/releases</changelog>
+	</upstream>
+</pkgmetadata>

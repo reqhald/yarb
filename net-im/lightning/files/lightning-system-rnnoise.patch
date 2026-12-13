@@ -1,0 +1,44 @@
+diff --git a/cmake/ThirdPartyRnnoise.cmake b/cmake/ThirdPartyRnnoise.cmake
+index b047769..219a766 100644
+--- a/cmake/ThirdPartyRnnoise.cmake
++++ b/cmake/ThirdPartyRnnoise.cmake
+@@ -21,6 +21,18 @@ if(LIGHTNING_ENABLE_RNNOISE)
+     # The top-level project is CXX only; RNNoise is C99.
+     enable_language(C)
+ 
++    # Prefer the system library (Gentoo: media-libs/rnnoise). No version gate
++    # here on purpose: Gentoo's rnnoise.pc carries "Version: unknown", which
++    # fails any pkg-config version comparison; pinning is the ebuild's job.
++    find_package(PkgConfig QUIET)
++    if(PkgConfig_FOUND)
++        pkg_check_modules(SYSTEM_RNNOISE QUIET IMPORTED_TARGET GLOBAL rnnoise)
++    endif()
++    if(TARGET PkgConfig::SYSTEM_RNNOISE)
++        add_library(lightning_rnnoise ALIAS PkgConfig::SYSTEM_RNNOISE)
++        message(STATUS "RNNoise: using system rnnoise (pkg-config)")
++    else()
++
+     set(_rn_src "${_rn_dir}/src")
+     add_library(lightning_rnnoise STATIC
+         ${_rn_src}/denoise.c
+@@ -84,6 +96,7 @@ if(LIGHTNING_ENABLE_RNNOISE)
+                 PROPERTIES COMPILE_OPTIONS "/arch:AVX2")
+         endif()
+     endif()
++    endif()
+ endif()
+ 
+ # The C++ wrapper. Always defined so a consumer can link it unconditionally;
+@@ -100,7 +113,11 @@ target_include_directories(lightning_noise_rnnoise
+ if(LIGHTNING_ENABLE_RNNOISE)
+     target_link_libraries(lightning_noise_rnnoise PUBLIC lightning_rnnoise)
+     target_compile_definitions(lightning_noise_rnnoise PUBLIC HAVE_RNNOISE=1)
+-    message(STATUS "RNNoise: vendored third_party/rnnoise (v0.2), model compiled in")
++    if(TARGET PkgConfig::SYSTEM_RNNOISE)
++        message(STATUS "RNNoise: linked against system rnnoise")
++    else()
++        message(STATUS "RNNoise: vendored third_party/rnnoise (v0.2), model compiled in")
++    endif()
+ else()
+     message(STATUS "RNNoise: disabled (LIGHTNING_ENABLE_RNNOISE=OFF)")
+ endif()

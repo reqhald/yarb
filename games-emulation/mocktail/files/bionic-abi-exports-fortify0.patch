@@ -1,0 +1,10 @@
+--- a/CMakeLists.txt	2026-10-18 21:42:38.555067657 +0300
++++ b/CMakeLists.txt	2026-10-18 21:42:38.570819093 +0300
+@@ -550,6 +550,7 @@
+     COMPILE_OPTIONS
+       -fno-lto
+       -fno-builtin
++      -D_FORTIFY_SOURCE=0
+   )
+ endif()
+ target_link_libraries(mocktail_bionic_abi_exports PRIVATE

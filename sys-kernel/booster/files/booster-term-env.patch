@@ -1,0 +1,34 @@
+--- a/init/main.go
++++ b/init/main.go
+@@ -857,6 +857,22 @@
+ 	return deleteContent("/", rootDev)
+ }
+ 
++// initEnv returns the environment for the OS init. The kernel starts the
++// initramfs /init with e.g. HOME=/ and TERM=linux; preserving TERM is what
++// lets userspace console tools (OpenRC/libeinfo, ls colors, agetty children)
++// keep rendering colors after switch_root. PATH is excluded as booster sets
++// it for its own internal needs and the real init re-establishes it.
++func initEnv() []string {
++	var env []string
++	for _, e := range os.Environ() {
++		if strings.HasPrefix(e, "PATH=") {
++			continue
++		}
++		env = append(env, e)
++	}
++	return env
++}
++
+ // https://github.com/mirror/busybox/blob/9aa751b08ab03d6396f86c3df77937a19687981b/util-linux/switch_root.c#L297
+ func switchRoot() error {
+ 	clearSplashStatusSync()
+@@ -919,7 +935,7 @@
+ 
+ 	// Run the OS init
+ 	info("Switching to the new userspace now. Да пабачэння!")
+-	if err := unix.Exec(initBinary, initArgs, nil); err != nil {
++	if err := unix.Exec(initBinary, initArgs, initEnv()); err != nil {
+ 		return fmt.Errorf("Can't run the rootfs init (%v): %v", initBinary, err)
+ 	}
+ 	return nil // unreachable

@@ -1,0 +1,4 @@
+# opencrabs does not compile with -telegram: cli/ui.rs, target_resolver.rs
+# and dialogs.rs reference channels::telegram / teloxide without cfg gates
+# (unreported upstream). Force the flag until upstream gates those paths.
+dev-util/opencrabs telegram

@@ -1,0 +1,292 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	adler2@2.0.1
+	aho-corasick@1.1.4
+	ashpd@0.13.12
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-executor@1.14.0
+	async-io@2.6.0
+	async-lock@3.4.2
+	async-process@2.5.0
+	async-recursion@1.1.1
+	async-signal@0.2.14
+	async-task@4.7.1
+	async-trait@0.1.89
+	atomic-waker@1.1.2
+	atomic_refcell@0.1.14
+	autocfg@1.5.1
+	bitflags@2.13.0
+	block-buffer@0.12.1
+	blocking@1.6.2
+	bstr@1.13.0
+	bumpalo@3.20.3
+	byteorder@1.5.0
+	bytes@1.11.1
+	cairo-rs@0.22.0
+	cairo-sys-rs@0.22.0
+	cfb@0.7.3
+	cfg-expr@0.20.8
+	cfg-if@1.0.4
+	chacha20@0.10.0
+	concurrent-queue@2.5.0
+	const-oid@0.10.2
+	cpufeatures@0.3.0
+	crc32fast@1.5.0
+	crossbeam-deque@0.8.7
+	crossbeam-epoch@0.9.20
+	crossbeam-utils@0.8.21
+	crypto-common@0.2.2
+	data-encoding@2.11.0
+	digest@0.11.3
+	displaydoc@0.2.6
+	educe@0.6.0
+	either@1.16.0
+	endi@1.1.1
+	enum-ordinalize-derive@4.3.2
+	enum-ordinalize@4.3.2
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	equivalent@1.0.2
+	errno@0.3.14
+	event-listener-strategy@0.5.4
+	event-listener@5.4.1
+	fastrand@2.4.1
+	field-offset@0.3.6
+	flate2@1.1.9
+	fluent-bundle@0.16.0
+	fluent-langneg@0.13.1
+	fluent-syntax@0.12.0
+	fluent-template-macros@0.14.0
+	fluent-templates@0.14.0
+	flume@0.11.1
+	flume@0.12.0
+	fnv@1.0.7
+	fragile@2.1.0
+	futures-channel@0.3.32
+	futures-core@0.3.32
+	futures-executor@0.3.32
+	futures-io@0.3.32
+	futures-lite@2.6.1
+	futures-macro@0.3.32
+	futures-sink@0.3.32
+	futures-task@0.3.32
+	futures-util@0.3.32
+	futures@0.3.32
+	gdk-pixbuf-sys@0.22.0
+	gdk-pixbuf@0.22.0
+	gdk4-sys@0.11.2
+	gdk4-wayland-sys@0.11.0
+	gdk4-wayland@0.11.4
+	gdk4-x11-sys@0.11.0
+	gdk4-x11@0.11.4
+	gdk4@0.11.2
+	getrandom@0.3.4
+	getrandom@0.4.3
+	gio-sys@0.22.0
+	gio@0.22.6
+	glib-build-tools@0.22.0
+	glib-macros@0.22.6
+	glib-sys@0.22.6
+	glib@0.22.7
+	globset@0.4.19
+	gobject-sys@0.22.6
+	graphene-rs@0.22.0
+	graphene-sys@0.22.0
+	gsk4-sys@0.11.1
+	gsk4@0.11.1
+	gstreamer-audio-sys@0.25.2
+	gstreamer-audio@0.25.2
+	gstreamer-base-sys@0.25.0
+	gstreamer-base@0.25.2
+	gstreamer-play-sys@0.25.0
+	gstreamer-play@0.25.0
+	gstreamer-sys@0.25.2
+	gstreamer-video-sys@0.25.2
+	gstreamer-video@0.25.2
+	gstreamer@0.25.2
+	gtk4-macros@0.11.0
+	gtk4-sys@0.11.3
+	gtk4@0.11.3
+	hashbrown@0.17.1
+	heck@0.5.0
+	hermit-abi@0.5.2
+	hex@0.4.3
+	hybrid-array@0.4.12
+	ignore@0.4.31
+	indexmap@2.14.0
+	infer@0.19.0
+	intl-memoizer@0.5.3
+	intl_pluralrules@7.0.2
+	itertools@0.14.0
+	js-sys@0.3.102
+	kstring@2.0.2
+	libadwaita-sys@0.9.1
+	libadwaita@0.9.1
+	libc@0.2.186
+	linux-raw-sys@0.12.1
+	lock_api@0.4.14
+	lofty@0.24.0
+	lofty_attr@0.12.0
+	log@0.4.33
+	lyrx@0.2.2
+	memchr@2.8.2
+	memoffset@0.9.1
+	miniz_oxide@0.8.9
+	mio@1.2.1
+	mpris-server@0.10.0
+	muldiv@1.0.1
+	num-integer@0.1.46
+	num-rational@0.4.2
+	num-traits@0.2.19
+	ogg_pager@0.7.2
+	once_cell@1.21.4
+	option-operations@0.6.1
+	ordered-stream@0.2.0
+	pango-sys@0.22.0
+	pango@0.22.6
+	parking@2.2.1
+	paste@1.0.15
+	pastey@0.2.3
+	pin-project-lite@0.2.17
+	piper@0.2.5
+	pkg-config@0.3.33
+	polling@3.11.0
+	proc-macro-crate@3.5.0
+	proc-macro-hack@0.5.20+deprecated
+	proc-macro2@1.0.106
+	quote@1.0.46
+	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.10.1
+	rand_core@0.10.1
+	regex-automata@0.4.14
+	regex-syntax@0.8.11
+	regex@1.12.4
+	relm4-components@0.11.0
+	relm4-css@0.11.0
+	relm4-macros@0.11.0
+	relm4@0.11.0
+	rustc-hash@2.1.3
+	rustc_version@0.4.1
+	rustix@1.1.4
+	rustversion@1.0.22
+	same-file@1.0.6
+	scopeguard@1.2.0
+	self_cell@1.3.0
+	semver@1.0.28
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_repr@0.1.20
+	serde_spanned@1.1.1
+	sha2@0.11.0
+	signal-hook-registry@1.4.8
+	simd-adler32@0.3.9
+	slab@0.4.12
+	smallvec@1.15.2
+	socket2@0.6.4
+	spin@0.9.8
+	static_assertions@1.1.0
+	syn@2.0.118
+	sys-locale@0.3.2
+	system-deps@7.0.8
+	target-lexicon@0.13.5
+	tempfile@3.27.0
+	thiserror-impl@2.0.18
+	thiserror@2.0.18
+	tinystr@0.8.3
+	tokio@1.52.3
+	toml@1.1.2+spec-1.1.0
+	toml_datetime@1.1.1+spec-1.1.0
+	toml_edit@0.25.12+spec-1.1.0
+	toml_parser@1.1.2+spec-1.1.0
+	toml_writer@1.1.1+spec-1.1.0
+	tracing-attributes@0.1.31
+	tracing-core@0.1.36
+	tracing@0.1.44
+	tracker-macros@0.2.2
+	tracker@0.2.2
+	trait-variant@0.1.2
+	type-map@0.5.1
+	typenum@1.20.1
+	uds_windows@1.2.1
+	unic-langid-impl@0.9.6
+	unic-langid-macros-impl@0.9.6
+	unic-langid-macros@0.9.6
+	unic-langid@0.9.6
+	unicase@2.9.0
+	unicode-ident@1.0.24
+	uuid@1.23.3
+	version-compare@0.2.1
+	walkdir@2.5.0
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
+	wasm-bindgen-macro-support@0.2.125
+	wasm-bindgen-macro@0.2.125
+	wasm-bindgen-shared@0.2.125
+	wasm-bindgen@0.2.125
+	winapi-util@0.1.11
+	windows-link@0.2.1
+	windows-sys@0.61.2
+	winnow@1.0.3
+	wit-bindgen@0.57.1
+	x11-dl@2.21.0
+	xattr@1.6.1
+	zbus@5.16.0
+	zbus_macros@5.16.0
+	zbus_names@4.3.2
+	zerofrom@0.1.8
+	zerovec@0.11.6
+	zvariant@5.12.0
+	zvariant_derive@5.12.0
+	zvariant_utils@3.4.0
+"
+
+inherit cargo xdg desktop
+
+RUST_MIN_VER="1.93"
+
+DESCRIPTION="Simple adwaita music player, developed on relm4 and gst-rs"
+HOMEPAGE="https://codeberg.org/M23Snezhok/Vinyl"
+SRC_URI="
+	https://codeberg.org/M23Snezhok/Vinyl/archive/v${PV}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+S="${WORKDIR}/${PN}"
+
+COMMON_DEPEND="
+	gui-libs/libadwaita:=
+	gui-libs/gtk:=
+	media-libs/gstreamer:=
+"
+RDEPEND="
+	${COMMON_DEPEND}
+	media-libs/gst-plugins-base:=
+	media-libs/gst-plugins-good:=
+	media-libs/gst-plugins-bad:=
+	media-libs/gst-plugins-ugly:=
+	media-libs/graphene:=
+"
+BDEPEND="
+	${COMMON_DEPEND}
+	virtual/pkgconfig
+"
+
+LICENSE="GPL-3"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions MIT MPL-2.0 Unicode-3.0
+"
+SLOT="0"
+KEYWORDS="~amd64"
+
+src_install() {
+	cargo_src_install
+	domenu data/page.codeberg.M23Snezhok.Vinyl.desktop
+	doicon data/hicolor/scalable/apps/page.codeberg.M23Snezhok.Vinyl.svg
+}
