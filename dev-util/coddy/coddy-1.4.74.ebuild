@@ -8,7 +8,7 @@ inherit go-module shell-completion systemd
 DESCRIPTION="General-purpose coding agent in one Go binary"
 HOMEPAGE="https://coddy.dev"
 SRC_URI="https://github.com/coddy-project/coddy-agent/archive/${PV}.tar.gz -> ${P}.tar.gz"
-SRC_URI+=" https://github.com/reqhald/coddy/releases/download/${PV}/coddy-${PV}-vendor.tar.xz"
+SRC_URI+=" https://github.com/reqhald/coddy-agent/releases/download/${PV}/coddy-agent-${PV}-vendor.tar.xz"
 
 S="${WORKDIR}/coddy-agent-${PV}"
 
