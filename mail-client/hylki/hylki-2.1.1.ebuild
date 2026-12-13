@@ -11,7 +11,16 @@ CRATES="
 	allocator-api2@0.2.21
 	ammonia@4.1.4
 	android_system_properties@0.1.5
+	annotate-snippets@0.11.5
+	anstream@1.0.1
+	anstyle-parse@1.0.1
+	anstyle-query@1.1.6
+	anstyle-wincon@3.0.12
+	anstyle@1.0.15
+	anyhow@1.0.105
 	ar_archive_writer@0.5.2
+	argon2@0.5.3
+	ascii-canvas@4.0.0
 	async-broadcast@0.7.2
 	async-channel@1.9.0
 	async-channel@2.5.0
@@ -31,17 +40,25 @@ CRATES="
 	autocfg@1.5.1
 	base64@0.22.1
 	base64@0.23.1
+	base64ct@1.8.3
+	bindgen@0.72.1
+	bit-set@0.11.1
+	bit-vec@0.10.2
 	bitflags@2.13.0
+	blake2@0.10.6
 	block-buffer@0.10.4
 	block-padding@0.3.3
 	block@0.1.6
 	blocking@1.6.2
+	buffered-reader@1.4.1
 	bumpalo@3.20.3
 	bytes@1.12.0
+	bzip2@0.6.1
 	cairo-rs@0.20.12
 	cairo-sys-rs@0.20.10
 	cbc@0.1.2
 	cc@1.2.65
+	cexpr@0.6.0
 	cfb@0.15.0
 	cfg-expr@0.20.8
 	cfg-if@1.0.4
@@ -50,18 +67,23 @@ CRATES="
 	chrono@0.4.45
 	chumsky@0.13.0
 	cipher@0.4.4
+	clang-sys@1.9.1
+	colorchoice@1.0.6
 	compression-codecs@0.4.38
 	compression-core@0.4.32
 	concurrent-queue@2.5.0
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	cpufeatures@0.2.17
+	cpufeatures@0.3.1
 	crc32fast@1.5.0
 	crossbeam-utils@0.8.21
 	crypto-common@0.1.7
+	crypto-common@0.2.2
 	css-inline@0.21.2
 	cssparser-macros@0.7.1
 	cssparser@0.37.0
+	ctor@1.0.14
 	darling@0.24.1
 	darling_core@0.24.1
 	darling_macro@0.24.1
@@ -70,6 +92,7 @@ CRATES="
 	derive_more-impl@2.1.1
 	derive_more@2.1.1
 	digest@0.10.7
+	digest@0.11.3
 	dirs-sys@0.4.1
 	dirs@5.0.1
 	displaydoc@0.2.6
@@ -78,12 +101,16 @@ CRATES="
 	dtoa-short@0.3.5
 	dtoa@1.0.11
 	dyn-clone@1.0.20
+	either@1.19.0
 	email-encoding@0.4.1
 	email_address@0.2.9
+	ena@0.14.4
 	encoding_rs@0.8.35
 	endi@1.1.1
 	enumflags2@0.7.12
 	enumflags2_derive@0.7.12
+	env_filter@2.1.0
+	env_logger@0.11.12
 	equivalent@1.0.2
 	errno@0.3.14
 	event-listener-strategy@0.5.4
@@ -92,9 +119,11 @@ CRATES="
 	fallible-iterator@0.3.0
 	fallible-streaming-iterator@0.1.9
 	fastrand@2.4.1
+	fd-lock@4.0.4
 	field-offset@0.3.6
 	filetime@0.2.29
 	find-msvc-tools@0.1.9
+	fixedbitset@0.5.9
 	flate2@1.1.9
 	flume@0.11.1
 	fnv@1.0.7
@@ -128,6 +157,7 @@ CRATES="
 	glib-macros@0.20.12
 	glib-sys@0.20.10
 	glib@0.20.12
+	glob@0.3.4
 	gobject-sys@0.20.10
 	graphene-rs@0.20.10
 	graphene-sys@0.20.10
@@ -147,6 +177,7 @@ CRATES="
 	hmac@0.12.1
 	html5ever@0.39.0
 	httpdate@1.0.3
+	hybrid-array@0.4.15
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	icu_collections@2.2.0
@@ -162,21 +193,33 @@ CRATES="
 	imap-proto@0.16.7
 	indexmap@2.14.0
 	inout@0.1.4
+	is_terminal_polyfill@1.70.2
+	itertools@0.13.0
+	itertools@0.15.0
 	itoa@1.0.18
 	javascriptcore6-sys@0.4.0
 	javascriptcore6@0.4.0
+	jiff-core@1.1.0
+	jiff-static@1.1.0
+	jiff@1.1.0
 	js-sys@0.3.103
+	keccak@0.2.2
 	keyring@3.6.3
 	ksni@0.3.6
+	lalrpop-util@0.23.2
+	lalrpop@0.23.2
 	lazy_static@1.5.0
 	lettre@0.11.22
 	libadwaita-sys@0.7.2
 	libadwaita@0.7.2
+	libbz2-rs-sys@0.2.7
 	libc@0.2.186
 	libdbus-sys@0.2.7
 	libloading@0.8.9
 	libredox@0.1.17
 	libsqlite3-sys@0.30.1
+	link-section@0.19.4
+	linktime-proc-macro@0.2.3
 	linux-raw-sys@0.12.1
 	litemap@0.8.2
 	locale_config@0.3.0
@@ -190,6 +233,7 @@ CRATES="
 	matchers@0.2.0
 	memchr@2.8.2
 	memoffset@0.9.1
+	memsec@0.7.0
 	mime@0.3.17
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
@@ -214,12 +258,15 @@ CRATES="
 	objc_id@0.1.1
 	object@0.37.3
 	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	openpgp-cert-d@0.3.5
 	openssl-macros@0.1.1
 	openssl-probe@0.2.1
 	openssl-sys@0.9.117
 	openssl@0.10.81
 	option-ext@0.2.0
 	ordered-stream@0.2.0
+	ossl@1.5.5
 	pango-sys@0.20.10
 	pango@0.20.12
 	pangocairo-sys@0.20.10
@@ -227,13 +274,16 @@ CRATES="
 	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
+	password-hash@0.5.0
 	pastey@0.2.3
 	percent-encoding@2.3.2
+	petgraph@0.8.3
 	phf@0.13.1
 	phf_codegen@0.13.1
 	phf_generator@0.13.1
 	phf_macros@0.13.1
 	phf_shared@0.13.1
+	phf_shared@0.14.0
 	pin-project-internal@1.1.13
 	pin-project-lite@0.2.17
 	pin-project@1.1.13
@@ -243,9 +293,12 @@ CRATES="
 	polling@3.11.0
 	poppler-rs@0.24.1
 	poppler-sys-rs@0.24.0
+	portable-atomic-util@0.2.8
+	portable-atomic@1.15.0
 	potential_utf@0.1.5
 	ppv-lite86@0.2.21
 	precomputed-hash@0.1.1
+	prettyplease@0.2.37
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.106
 	psm@0.1.31
@@ -280,6 +333,7 @@ CRATES="
 	rustls-webpki@0.103.15
 	rustls@0.23.46
 	rustversion@1.0.22
+	same-file@1.0.6
 	schannel@0.1.29
 	schemars@1.2.3
 	schemars_derive@1.2.3
@@ -291,6 +345,9 @@ CRATES="
 	selectors@0.40.0
 	self_cell@1.2.2
 	semver@1.0.28
+	sequoia-keystore-backend@0.7.0
+	sequoia-keystore-softkeys@0.7.3
+	sequoia-openpgp@2.5.1
 	serde@1.0.228
 	serde_core@1.0.228
 	serde_derive@1.0.228
@@ -301,8 +358,11 @@ CRATES="
 	serde_spanned@1.1.1
 	servo_arc@0.4.3
 	sha1@0.10.6
+	sha1collisiondetection@0.3.4
 	sha2@0.10.9
+	sha3@0.12.0
 	sharded-slab@0.1.7
+	shlex@1.3.0
 	shlex@2.0.1
 	signal-hook-registry@1.4.8
 	simd-adler32@0.3.9
@@ -313,10 +373,12 @@ CRATES="
 	soup3-sys@0.7.0
 	soup3@0.7.0
 	spin@0.9.8
+	sponge-cursor@0.1.0
 	stable_deref_trait@1.2.1
 	stacker@0.1.24
 	static_assertions@1.1.0
 	stop-token@0.7.0
+	string_cache@0.11.0
 	string_cache@0.9.0
 	string_cache_codegen@0.6.1
 	strsim@0.11.1
@@ -330,6 +392,7 @@ CRATES="
 	temp-dir@0.1.16
 	tempfile@3.27.0
 	tendril@0.5.1
+	term@1.2.1
 	thiserror-impl@1.0.69
 	thiserror-impl@2.0.18
 	thiserror@1.0.69
@@ -361,15 +424,19 @@ CRATES="
 	unicase@2.9.0
 	unicode-ident@1.0.24
 	unicode-segmentation@1.13.3
+	unicode-width@0.2.3
+	unicode-xid@0.2.6
 	untrusted@0.9.0
 	ureq@2.12.1
 	url@2.5.8
 	utf8_iter@1.0.4
+	utf8parse@0.2.2
 	uuid@1.26.0
 	valuable@0.1.1
 	vcpkg@0.2.15
 	version-compare@0.2.1
 	version_check@0.9.5
+	walkdir@2.5.1
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasm-bindgen-macro-support@0.2.126
 	wasm-bindgen-macro@0.2.126
@@ -387,6 +454,7 @@ CRATES="
 	webpki-roots@1.0.8
 	whatlang@0.18.0
 	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
 	windows-core@0.62.2
@@ -421,6 +489,7 @@ CRATES="
 	writeable@0.6.3
 	xdg-home@1.3.0
 	xml5ever@0.39.0
+	xxhash-rust@0.8.21
 	yoke-derive@0.8.2
 	yoke@0.8.3
 	zbus@4.4.0
