@@ -86,8 +86,11 @@ DESCRIPTION="Open-source modding framework for creating and managing Steam Clien
 HOMEPAGE="https://steambrew.app/"
 
 MY_PV="${PV//_beta/-beta.}"
+# bun workspace deps tarball: prebuilt by the bun-dist workflow on the
+# reqhald/Millennium fork, published as a release asset per upstream tag.
 SRC_URI="
 	https://github.com/SteamClientHomebrew/${PN}/archive/v${MY_PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/reqhald/Millennium/releases/download/v${MY_PV}/${P}-bun-node_modules.tar.zst
 	${CARGO_CRATE_URIS}
 "
 S="${WORKDIR}/Millennium-${MY_PV}"
@@ -114,20 +117,18 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 BDEPEND="
+	app-arch/zstd
 	dev-cpp/nlohmann_json
 	dev-lang/bun-bin
 	virtual/pkgconfig
 	x11-libs/libXtst
 "
 
-src_unpack() {
-	unpack "${P}.tar.gz"
-	cargo_crate_unpack
-	cargo_gen_config
-	tar --zstd -xf "${FILESDIR}/${P}-bun-node_modules.tar.zst" -C "${S}" || die "bun node_modules unpack failed"
-}
-
 src_prepare() {
+	# Portage's unpack does not know .tar.zst, so the default
+	# cargo_src_unpack skips the deps tarball; extract the prebuilt bun
+	# workspace deps into ${S} here, before the TypeScript builds.
+	tar --zstd -xf "${DISTDIR}/${P}-bun-node_modules.tar.zst" -C "${S}" || die "bun node_modules unpack failed"
 	cmake_src_prepare
 	# The TS bundles must exist before configure: generate_virtfs.cmake embeds
 	# them into virtfs.h when included at configure time on the DISTRO_NIX path.

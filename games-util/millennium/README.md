@@ -1,106 +1,74 @@
-# Regenerating the bun modules tarball
+# The bun node_modules tarball
 
-How to rebuild `files/millennium-<PV>-bun-node_modules.tar.zst` when the
-TypeScript dependencies change (new ebuild version, or `bun.lock` /
-`package.json` touched by a patch).
+The ebuild does not install the TypeScript dependencies itself. They come
+prebuilt as `millennium-<PV>-bun-node_modules.tar.zst`, published as a
+release asset on the [reqhald/Millennium](https://github.com/reqhald/Millennium)
+fork, one release per upstream tag:
 
-Everything happens on the unpacked upstream source in a scratch dir; the only
-network access is the one `bun install` (run on your box, not in portage).
+    https://github.com/reqhald/Millennium/releases/download/v<PV>/millennium-<PV>-bun-node_modules.tar.zst
 
-## Steps
+Beta ebuild versions map to the upstream tag the other way around: PV
+`3.7.0_beta1` lives under tag `v3.7.0-beta.1` (the ebuild's `MY_PV`
+expansion is the inverse of the workflow's tag-to-PV mapping).
 
-Set the version once at the top:
+## How the tarball is built
 
-```bash
-PV=3.6.2
-SRC=/var/cache/distfiles/millennium-${PV}.tar.gz
-PKG=/path/to/yahb/gui-apps/millennium
-WORK=${HOME}/tmp/millennium-${PV}-bun
-```
+The `bun-dist` branch of the fork carries `.github/workflows/bun-dist.yml`
+("Bun node_modules dist"). It:
 
-1. Unpack the source fresh:
+1. resolves the target: the `version` input when dispatched, otherwise
+   upstream's latest stable release (if it does not have one here yet);
+2. downloads the upstream source archive for that tag — the very file the
+   ebuild fetches;
+3. runs `bun install --frozen-lockfile` in `src/typescript` with a clean
+   HOME, bun 1.4.4 (matching `dev-lang/bun-bin` on the packaging box);
+4. forces bun's lazy per-package linking by running the ttc, sdk and
+   frontend builds once, then verifies each has a `node_modules/.bin`;
+5. packs the four `node_modules` trees (root store plus ttc/, sdk/,
+   frontend/) with `zstd -19`;
+6. sanity-checks the result: fresh source copy, tarball extracted into it,
+   clean HOME, all three builds again, and the two bundles
+   `generate_virtfs.cmake` embeds (`.frontend.bin`,
+   `sdk/build/millennium.js`) present;
+7. attaches the tarball to a GitHub Release named after the tag (marked
+   prerelease for betas), replacing the asset if the release already
+   exists.
 
-   ```bash
-   rm -rf "${WORK}" && mkdir -p "${WORK}"
-   tar -xzf "${SRC}" -C "${WORK}"
-   cd "${WORK}/Millennium-${PV}"
-   ```
+## Rebuilding for a version
 
-2. Install the workspace dependencies (network, --frozen-lockfile so the
-   lockfile is authoritative):
+    gh workflow run bun-dist.yml -R reqhald/Millennium --ref bun-dist -f version=<PV>
 
-   ```bash
-   export HOME="${WORK}/home" && mkdir -p "${HOME}"
-   cd src/typescript
-   bun install --frozen-lockfile
-   ```
+or Actions → "Bun node_modules dist" → Run workflow. Accepts `3.7.0`,
+`v3.7.0`, `3.7.0-beta.1` or `v3.7.0-beta.1`; an empty input builds
+upstream's latest stable release and latest prerelease, whichever do not
+have a release here yet. Note that GitHub only fires the workflow's
+daily `schedule` from the default branch, so while the file lives on
+`bun-dist` the triggers are push-to-branch and manual dispatch.
 
-3. TRAP: bun links the per-package `node_modules` (ttc/, sdk/, frontend/,
-   including their `.bin/`) lazily on the first build, NOT during install.
-   A tarball made right after step 2 is broken ("rollup: command not found"
-   in the ebuild's src_prepare). Force the linking by running the three
-   builds once:
+## How the ebuild consumes it
 
-   ```bash
-   for ts in ttc sdk frontend; do
-       ( cd "${ts}" && bun run build ) || exit 1
-   done
-   ```
+Portage's `unpack` does not know `.tar.zst` (unsupported suffixes are
+skipped with a notice), so the ebuild carries no `src_unpack` override:
+the cargo eclass default (`cargo_src_unpack`) unpacks the source and
+stages the crates, skipping the deps tarball, and `src_prepare` extracts
+it into `${S}` with `tar --zstd` — hence `app-arch/zstd` in BDEPEND. The
+TypeScript builds that follow then work offline, because the `.bin`
+directories are already in the tarball.
 
-4. Verify the trap is closed before tarring — every package must have a
-   `.bin`:
+## What is inside
 
-   ```bash
-   for ts in ttc sdk frontend; do
-       test -d "${ts}/node_modules/.bin" || { echo "MISSING ${ts}/node_modules/.bin"; exit 1; }
-   done
-   ```
+bun's "isolated" layout: real files live under `node_modules/.bun/`,
+everything else is symlinks — a plain `ls` showing almost nothing is
+normal, ~25 MB compressed for 3.7.0. The per-package `.bin` directories
+are the point: bun links them lazily on the first build, not during
+install, which is why the workflow builds before packing. A tarball taken
+right after `bun install` breaks with "rollup: command not found" in the
+ebuild's `src_prepare`.
 
-5. Tar all four dirs (root store + three per-package), then clean up:
+## After a rebuild
 
-   ```bash
-   cd "${WORK}/Millennium-${PV}"
-   tar -cf - \
-       src/typescript/node_modules \
-       src/typescript/ttc/node_modules \
-       src/typescript/sdk/node_modules \
-       src/typescript/frontend/node_modules \
-       | zstd -q -19 -T0 -o "millennium-${PV}-bun-node_modules.tar.zst"
-   ```
+Regenerate the Manifest for the affected ebuild (the user must be in the
+`portage` group; `/var/cache/distfiles` is group-writable):
 
-6. Sanity-check the tarball the same way the ebuild consumes it (extract
-   into a pristine source copy, clean HOME, build offline):
-
-   ```bash
-   TEST="${WORK}/test" && mkdir "${TEST}"
-   tar -xzf "${SRC}" -C "${TEST}"
-   tar --zstd -xf "millennium-${PV}-bun-node_modules.tar.zst" -C "${TEST}/Millennium-${PV}"
-   export HOME="${TEST}/home" && mkdir -p "${HOME}"
-   cd "${TEST}/Millennium-${PV}/src/typescript"
-   for ts in ttc sdk frontend; do
-       ( cd "${ts}" && bun run build ) || { echo "FAIL: ${ts}"; exit 1; }
-   done
-   test -f sdk/build/millennium.js -a -f .frontend.bin || { echo "missing TS outputs"; exit 1; }
-   ```
-
-7. Install: copy the tarball into the overlay, regenerate the Manifest, and
-   remove the workdir:
-
-   ```bash
-   cp "millennium-${PV}-bun-node_modules.tar.zst" "${PKG}/files/"
-   cd "${PKG}" && doas ebuild millennium-${PV}-r1.ebuild manifest
-   rm -rf "${WORK}"
-   ```
-
-## Notes
-
-- Expected size: ~25 MB compressed (231 MB unpacked). The layout is bun's
-  "isolated" one: real files live under `node_modules/.bun/`, everything else
-  is symlinks — a plain `ls` showing almost nothing is normal. The `.bin`
-  dirs are what actually matters.
-- If `bun.lock` / `package.json` did NOT change between versions, the old
-  tarball can be reused as-is: just keep the SRC_URI/files name in sync with
-  the new PV (rename the file and update the `tar --zstd -xf` line in
-  src_unpack, or keep the old PV in the filename and point src_unpack at it).
-- The tarball name must match what src_unpack unpacks:
-  `millennium-${PV}-bun-node_modules.tar.zst`.
+    cd <overlay>/games-util/millennium
+    ebuild millennium-<PV>.ebuild manifest
