@@ -17,7 +17,7 @@ if [[ "${PV}" = 9999 ]]; then
 	}
 else
 	SRC_URI="https://github.com/anatol/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	SRC_URI+=" https://filebin.net/7vj4q8lsoeiqltnt/booster-0.13-deps.tar.xz" # TODO: Move tarball to a git repo
+	SRC_URI+=" https://github.com/reqhald/booster/releases/download/${PV}/booster-${PV}-vendor.tar.xz"
 	KEYWORDS="~amd64"
 fi
 
