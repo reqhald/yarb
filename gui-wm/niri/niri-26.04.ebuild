@@ -75,7 +75,6 @@ BDEPEND="
 	screencast? ( $(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}') )
 "
 
-
 PATCHES=(
 	"${FILESDIR}"/${PN}-26.04-vendor_pipwire-0.10.0.patch # bug #979547 (backport #ef5b737)
 	"${FILESDIR}"/${PN}-26.04-32bit-atomic.patch # bug #979547
@@ -110,7 +109,6 @@ src_prepare() {
 		use dbus && cmd="dbus-run-session $cmd"
 		sed -i "s/niri-session/$cmd/" resources/niri.desktop || die
 	fi
-
 
 	# bug #979547
 	pushd "${ECARGO_VENDOR}/smithay" >/dev/null || die
@@ -201,4 +199,5 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
+	optfeature "Terminal" "gui-terms/alacritty"
 }

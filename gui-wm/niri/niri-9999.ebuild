@@ -104,23 +104,23 @@ src_prepare() {
 	default
 
 	# The vendored libdisplay-info crates are a 0.3.0 snapshot from crates.io
-    # whose build script rejects media-libs/libdisplay-info >= 0.4. Patch them
-    # with the code from
-    # https://github.com/Smithay/libdisplay-info-rs/pull/21 (pinned to the
-    # commit in SRC_URI), which adds 0.4 support. The PR keeps the crate
-    # versions (libdisplay-info 0.3.0, libdisplay-info-sys 0.3.0,
-    # libdisplay-info-derive 0.1.1), so it applies without touching any
-    # version requirements, and cargo records the three crates as path
-    # dependencies in Cargo.lock. The sys crate auto-detects the system
-    # library version and enables the matching bindings (v0_4) at build time.
-    local ldi_pr="${WORKDIR}/libdisplay-info-rs-a2890463af474e4ec3f0037d54d53caba2b9f38b"
-    cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
+	# whose build script rejects media-libs/libdisplay-info >= 0.4. Patch them
+	# with the code from
+	# https://github.com/Smithay/libdisplay-info-rs/pull/21 (pinned to the
+	# commit in SRC_URI), which adds 0.4 support. The PR keeps the crate
+	# versions (libdisplay-info 0.3.0, libdisplay-info-sys 0.3.0,
+	# libdisplay-info-derive 0.1.1), so it applies without touching any
+	# version requirements, and cargo records the three crates as path
+	# dependencies in Cargo.lock. The sys crate auto-detects the system
+	# library version and enables the matching bindings (v0_4) at build time.
+	local ldi_pr="${WORKDIR}/libdisplay-info-rs-a2890463af474e4ec3f0037d54d53caba2b9f38b"
+	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
 
-            [patch.crates-io]
-            libdisplay-info = { path = "${ldi_pr}/libdisplay-info" }
-            libdisplay-info-sys = { path = "${ldi_pr}/libdisplay-info-sys" }
-            libdisplay-info-derive = { path = "${ldi_pr}/libdisplay-info-derive" }
-    EOF
+		[patch.crates-io]
+		libdisplay-info = { path = "${ldi_pr}/libdisplay-info" }
+		libdisplay-info-sys = { path = "${ldi_pr}/libdisplay-info-sys" }
+		libdisplay-info-derive = { path = "${ldi_pr}/libdisplay-info-derive" }
+	EOF
 }
 
 src_configure() {
@@ -151,9 +151,9 @@ src_install() {
 	doins resources/niri.desktop
 
 	if use dinit; then
-            insinto /etc/dinit.d/user
-            doins resources/dinit/niri{,.target}
-    fi
+		insinto /etc/dinit.d/user
+		doins resources/dinit/niri{,.target}
+	fi
 
 	insinto /usr/share/xdg-desktop-portal
 	doins resources/niri-portals.conf
@@ -183,6 +183,5 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
-	optfeature "Terminal" "x11-terms/alacritty"
+	optfeature "Terminal" "gui-terms/alacritty"
 }
-
