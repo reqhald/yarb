@@ -27,10 +27,13 @@
 # fetching, Manifest, pkgcheck.
 #
 # Usage:
-#   bump-androidmic.sh <version> [--tarball PATH] [--build] [--keep]
+#   bump-androidmic.sh <version> [--tarball PATH | --ref REF] [--build] [--keep]
 #
-#   <version>       new PV, e.g. 2.2.13
+#   <version>       new PV, e.g. 2.2.13, or 2.2.12_p20261212 for a snapshot
 #   --tarball PATH  use this local tarball instead of fetching the tag archive
+#   --ref REF       package a pinned commit/branch snapshot instead of a tag:
+#                   fetches archive/<REF>.tar.gz, points SRC_URI at the commit
+#                   and S at the archive's root directory
 #   --build         run `ebuild compile` + `ebuild install` at the end
 #   --keep          keep the scratch directory (default: removed on exit)
 #
@@ -52,17 +55,19 @@ case "${1:-}" in
 esac
 
 NEWPV="${1:-}"
-[[ -n $NEWPV ]] || die "usage: bump-androidmic.sh <version> [--tarball PATH] [--build] [--keep]"
+[[ -n $NEWPV ]] || die "usage: bump-androidmic.sh <version> [--tarball PATH | --ref REF] [--build] [--keep]"
 shift
-TARBALL=""; BUILD=0; KEEP=0
+TARBALL=""; REF=""; BUILD=0; KEEP=0
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 		--tarball) TARBALL=${2:?--tarball needs a path}; shift 2 ;;
+		--ref)     REF=${2:?--ref needs a commit/ref}; shift 2 ;;
 		--build)   BUILD=1; shift ;;
 		--keep)    KEEP=1; shift ;;
 		*)         die "unknown argument: $1" ;;
 	esac
 done
+[[ -z $TARBALL || -z $REF ]] || die "--tarball and --ref are mutually exclusive"
 
 PKGDIR=${PKGDIR:-$HOME/yarb/media-sound/AndroidMic}
 DISTDIR=${DISTDIR:-$(portageq envvar DISTDIR)}
@@ -77,6 +82,10 @@ command -v curl >/dev/null || die "curl not found"
 
 WORK=$(mktemp -d /tmp/bump-androidmic.XXXXXX)
 trap '[[ $KEEP == 1 ]] || rm -rf "$WORK"' EXIT
+
+fetch_if_missing() {
+	[[ -f $2 ]] || { info "fetching $(basename "$2")"; curl -sfL "$1" -o "$2" || die "failed: $1"; }
+}
 
 # ------------------------------------------------------------- skeleton ebuild
 if [[ -f $EBUILD ]]; then
@@ -93,6 +102,11 @@ TAG_TARBALL=$DISTDIR/AndroidMic-$NEWPV.tar.gz
 if [[ -n $TARBALL ]]; then
 	[[ -f $TARBALL ]] || die "no such tarball: $TARBALL"
 	cp "$TARBALL" "$TAG_TARBALL"
+elif [[ -n $REF ]]; then
+	# always re-fetch: the same PV could be re-snapshotted at a new commit
+	info "fetching archive of $REF"
+	curl -sfL "https://github.com/teamclouday/AndroidMic/archive/$REF.tar.gz" \
+		-o "$TAG_TARBALL" || die "failed to fetch $REF (does the commit/ref exist?)"
 elif [[ -f $TAG_TARBALL ]]; then
 	info "tarball already in distfiles: $(basename "$TAG_TARBALL")"
 else
@@ -102,10 +116,43 @@ else
 fi
 
 info "extracting"
-tar -xzf "$TAG_TARBALL" -C "$WORK" "AndroidMic-$NEWPV/RustApp"
-SRC=$WORK/AndroidMic-$NEWPV/RustApp
-[[ -f $SRC/Cargo.toml && -f $SRC/Cargo.lock ]] || die "no RustApp/Cargo.toml+lock in the tarball — wrong version?"
+tar -xzf "$TAG_TARBALL" -C "$WORK"
+# the archive root is AndroidMic-<tag|ref>; don't guess it, discover it
+shopt -s nullglob
+_rootdirs=("$WORK"/*/)
+shopt -u nullglob
+[[ ${#_rootdirs[@]} -eq 1 ]] || die "expected exactly one root directory in the tarball"
+ROOTDIR=$(basename "${_rootdirs[0]}")
+SRC=$WORK/$ROOTDIR/RustApp
+[[ -f $SRC/Cargo.toml && -f $SRC/Cargo.lock ]] || die "no RustApp/Cargo.toml+lock in the tarball — wrong ref?"
 cd "$SRC"
+
+if [[ -n $REF ]]; then
+	# point SRC_URI at the commit archive and S at the archive's root
+	# directory (the distfile is renamed to ${P}.tar.gz, but the unpacked
+	# root keeps the archive's own AndroidMic-<ref> name)
+	python3 - "$EBUILD" "$REF" "$ROOTDIR" <<'PYEOF'
+import sys
+path, ref, rootdir = sys.argv[1:4]
+s = open(path).read()
+old_src = ("\thttps://github.com/teamclouday/AndroidMic/archive/refs/tags/"
+           "${PV}.tar.gz -> ${P}.tar.gz")
+new_src = ("\thttps://github.com/teamclouday/AndroidMic/archive/" + ref +
+           ".tar.gz -> ${P}.tar.gz")
+# idempotent: re-running with the same ref must not fail on rewritten lines
+if old_src in s:
+    s = s.replace(old_src, new_src)
+elif new_src not in s:
+    sys.exit("error: SRC_URI tag/commit line not found in ebuild")
+old_s = 'S="${WORKDIR}/${P}/RustApp"'
+new_s = 'S="${WORKDIR}/' + rootdir + '/RustApp"'
+if old_s in s:
+    s = s.replace(old_s, new_s)
+elif new_s not in s:
+    sys.exit("error: S line not found in ebuild")
+open(path, "w").write(s)
+PYEOF
+fi
 
 # ------------------------------------------------------------- pin discovery
 info "reading pins from Cargo.lock"
@@ -165,10 +212,37 @@ fi
 
 # ------------------------------------------------------- lock prep (gen only)
 info "preparing Cargo.lock for pycargoebuild (scratch copy only)"
-ICED_COMMIT="$ICED_COMMIT" EXTRA_ICED="${EXTRA_ICED:-}" python3 - <<'EOF'
-import os
+# Packages that libcosmic reaches through its iced submodule are recorded
+# under libcosmic's git source but are NOT in its GitHub archive (GitHub
+# archives omit submodule contents), and pycargoebuild's license scan then
+# fails with "Package X not found". Repoint every libcosmic-sourced package
+# that is absent from the archive at the submodule's real repo — by actual
+# archive membership, not by name (the submodule holds non-iced-prefixed
+# crates too, e.g. build_helpers).
+fetch_if_missing \
+	"https://github.com/pop-os/libcosmic/archive/$LIBCOSMIC_COMMIT.tar.gz" \
+	"$DISTDIR/libcosmic-$LIBCOSMIC_COMMIT.gh.tar.gz"
+ICED_COMMIT="$ICED_COMMIT" EXTRA_ICED="${EXTRA_ICED:-}" \
+	LIBCOSMIC_ARCHIVE="$DISTDIR/libcosmic-$LIBCOSMIC_COMMIT.gh.tar.gz" \
+	python3 - <<'EOF'
+import os, tarfile, tomllib
 iced_commit = os.environ["ICED_COMMIT"]
 extra = set(os.environ.get("EXTRA_ICED", "").split())
+
+# package names physically present in the libcosmic archive
+archive_names = set()
+with tarfile.open(os.environ["LIBCOSMIC_ARCHIVE"], "r:gz") as t:
+    for m in t.getmembers():
+        if not (m.isfile() and m.name.endswith("Cargo.toml")):
+            continue
+        try:
+            d = tomllib.load(t.extractfile(m))
+        except Exception:
+            continue
+        pkg = d.get("package") or d.get("project") or {}
+        if pkg.get("name"):
+            archive_names.add(pkg["name"])
+
 lines = open("Cargo.lock").read().split("\n")
 out, cur, inpkg, n = [], None, False, 0
 for ln in lines:
@@ -182,16 +256,21 @@ for ln in lines:
         out.append(f'source = "git+https://github.com/pop-os/cosmic-text.git#{frag}"')
         n += 1
         continue
-    elif (inpkg and iced_commit and "pop-os/libcosmic" in ln
-            and (cur.get("name", "").startswith("iced") or cur.get("name") in extra)):
-        # iced lives in libcosmic's submodule, not in its archive:
-        # point pycargoebuild at the submodule's real repo
+    elif (inpkg and iced_commit and ln.startswith("source = ")
+            and "pop-os/libcosmic" in ln
+            and (cur.get("name") not in archive_names
+                 or cur.get("name") in extra)):
+        # submodule-resident package: point pycargoebuild at the submodule's
+        # real repo. Only actual source lines qualify — lockfile v4
+        # dependency entries embed the same git URLs inside dependencies
+        # arrays and must not be touched.
         out.append(f'source = "git+https://github.com/pop-os/iced#{iced_commit}"')
         n += 1
         continue
     out.append(ln)
 open("Cargo.lock", "w").write("\n".join(out))
-print(f"    rewrote {n} lock sources")
+print(f"    rewrote {n} lock sources "
+      f"({len(archive_names)} package names in the libcosmic archive)")
 EOF
 
 # ------------------------------------------------- pycargoebuild in-place run
@@ -200,9 +279,13 @@ info "pycargoebuild -C -i (fetches any new crates into distfiles)"
 pycargoebuild -C -i "$EBUILD" -M -f
 
 if [[ -n $ICED_COMMIT ]]; then
-	info "stripping iced-family GIT_CRATES entries"
-	# matches only the pop-os/iced entries; keeps [iced_glyphon] (pop-os/glyphon)
-	sed -i "/^\t\[iced[^]]*]='https:\/\/github\.com\/pop-os\/iced;/d" "$EBUILD"
+	info "stripping GIT_CRATES entries that point at pop-os/iced"
+	# every crate repointed into the iced submodule gets a GIT_CRATES entry;
+	# none of them may stay (a config patch for a source nothing depends on
+	# breaks offline resolution). Match by URL, not by name: the submodule
+	# also holds non-iced-prefixed crates like build_helpers. Keeps e.g.
+	# [iced_glyphon] (pop-os/glyphon).
+	sed -i "/^\t\[\(.*\)\]='https:\/\/github\.com\/pop-os\/iced;/d" "$EBUILD"
 fi
 
 # ------------------------------------------------------- ebuild variable sync
@@ -231,9 +314,6 @@ fi
 RNNOISE_MODEL_VERSION=$(sed -n 's/^RNNOISE_MODEL_VERSION="\(.*\)"/\1/p' "$EBUILD")
 
 # ------------------------------------------------- submodule/model distfiles
-fetch_if_missing() {
-	[[ -f $2 ]] || { info "fetching $(basename "$2")"; curl -sfL "$1" -o "$2" || die "failed: $1"; }
-}
 [[ -n $ICED_COMMIT ]] && fetch_if_missing \
 	"https://github.com/pop-os/iced/archive/$ICED_COMMIT.tar.gz" \
 	"$DISTDIR/iced-$ICED_COMMIT.gh.tar.gz"
