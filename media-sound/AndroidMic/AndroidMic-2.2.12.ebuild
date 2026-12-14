@@ -1030,6 +1030,7 @@ COMMON_DEPEND="
 	dev-libs/wayland:=
 	media-libs/alsa-lib:=
 	media-video/pipewire:=
+	virtual/jack
 "
 RDEPEND="${COMMON_DEPEND}"
 BDEPEND="
