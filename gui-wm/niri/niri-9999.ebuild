@@ -18,9 +18,12 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/niri-wm/niri.git"
 else
+	MY_LDINFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
 	SRC_URI="
 		https://github.com/niri-wm/niri/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 		https://github.com/niri-wm/niri/releases/download/v${PV}/${P}-vendored-dependencies.tar.xz
+		https://github.com/Smithay/libdisplay-info-rs/archive/${MY_LDINFO_COMMIT}.tar.gz -> libdisplay-inf
+o-rs-pr21.tar.gz
 		${CARGO_CRATE_URIS}
 	"
 	KEYWORDS="~amd64"
@@ -36,7 +39,7 @@ LICENSE+="
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
-IUSE="+dbus screencast systemd"
+IUSE="+dbus screencast systemd dinit"
 REQUIRED_USE="
 	screencast? ( dbus )
 	systemd? ( dbus )
@@ -46,7 +49,7 @@ DEPEND="
 	dev-libs/glib:2
 	dev-libs/libinput:=
 	dev-libs/wayland
-	<media-libs/libdisplay-info-0.4.0:=
+	>=media-libs/libdisplay-info-0.4.0:=
 	media-libs/mesa
 	sys-auth/seatd:=
 	virtual/libudev:=
@@ -59,6 +62,7 @@ DEPEND="
 RDEPEND="
 	${DEPEND}
 	screencast? ( sys-apps/xdg-desktop-portal-gnome )
+	dinit? ( sys-apps/dinit:= )
 "
 # libclang is required for bindgen
 BDEPEND="
@@ -77,7 +81,10 @@ pkg_setup() {
 src_unpack() {
 	if [[ ${PV} == 9999 ]]; then
 		git-r3_src_unpack
+		# cargo_live_src_unpack no longer cds into S
+		pushd "${S}" >/dev/null || die
 		cargo_live_src_unpack
+		popd >/dev/null || die
 	else
 		cargo_src_unpack
 	fi
@@ -89,12 +96,31 @@ src_prepare() {
 		-e '/rev =/d' \
 		Cargo.toml || die
 	# niri-session doesn't work on OpenRC
-	if ! use systemd; then
+	if ! use systemd && ! use dinit; then
 		local cmd="niri --session"
 		use dbus && cmd="dbus-run-session $cmd"
 		sed -i "s/niri-session/$cmd/" resources/niri.desktop || die
 	fi
 	default
+
+	# The vendored libdisplay-info crates are a 0.3.0 snapshot from crates.io
+    # whose build script rejects media-libs/libdisplay-info >= 0.4. Patch them
+    # with the code from
+    # https://github.com/Smithay/libdisplay-info-rs/pull/21 (pinned to the
+    # commit in SRC_URI), which adds 0.4 support. The PR keeps the crate
+    # versions (libdisplay-info 0.3.0, libdisplay-info-sys 0.3.0,
+    # libdisplay-info-derive 0.1.1), so it applies without touching any
+    # version requirements, and cargo records the three crates as path
+    # dependencies in Cargo.lock. The sys crate auto-detects the system
+    # library version and enables the matching bindings (v0_4) at build time.
+    local ldi_pr="${WORKDIR}/libdisplay-info-rs-a2890463af474e4ec3f0037d54d53caba2b9f38b"
+    cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
+
+            [patch.crates-io]
+            libdisplay-info = { path = "${ldi_pr}/libdisplay-info" }
+            libdisplay-info-sys = { path = "${ldi_pr}/libdisplay-info-sys" }
+            libdisplay-info-derive = { path = "${ldi_pr}/libdisplay-info-derive" }
+    EOF
 }
 
 src_configure() {
@@ -102,6 +128,7 @@ src_configure() {
 		$(usev dbus)
 		$(usev screencast xdp-gnome-screencast)
 		$(usev systemd)
+		$(usev dinit)
 	)
 	cargo_src_configure --no-default-features
 }
@@ -122,6 +149,11 @@ src_install() {
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
+
+	if use dinit; then
+            insinto /etc/dinit.d/user
+            doins resources/dinit/niri{,.target}
+    fi
 
 	insinto /usr/share/xdg-desktop-portal
 	doins resources/niri-portals.conf
@@ -151,4 +183,6 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
+	optfeature "Terminal" "x11-terms/alacritty"
 }
+
