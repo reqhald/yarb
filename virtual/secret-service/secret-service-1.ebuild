@@ -10,7 +10,7 @@ KEYWORDS="~alpha amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
 RDEPEND="
 	|| (
 		gnome-base/gnome-keyring
-		app-crypt/oo7-daemon
+		app-crypt/oo7
 		>=kde-frameworks/kwallet-runtime-6.18.0[keyring]
 		app-admin/keepassxc
 		app-admin/chipass
