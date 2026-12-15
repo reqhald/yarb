@@ -7,10 +7,10 @@ inherit go-module shell-completion systemd
 
 DESCRIPTION="General-purpose coding agent in one Go binary"
 HOMEPAGE="https://coddy.dev"
-SRC_URI="https://github.com/coddy-project/coddy-agent/archive/${PV}.tar.gz -> ${P}.tar.gz"
-SRC_URI+=" https://github.com/reqhald/coddy-agent/releases/download/${PV}/coddy-agent-${PV}-vendor.tar.xz"
+SRC_URI="https://github.com/coddy-project/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI+=" https://github.com/reqhald/${PN}/releases/download/${PV}/${P}-vendor.tar.xz"
 
-S="${WORKDIR}/coddy-agent-${PV}"
+S="${WORKDIR}/${P}"
 
 LICENSE="Apache-2.0 BSD BSD-2 MIT MPL-2.0"
 SLOT="0"
@@ -22,7 +22,7 @@ BDEPEND=">=dev-lang/go-1.26.0"
 RDEPEND="dev-vcs/git"
 
 src_compile() {
-	local mod="github.com/EvilFreelancer/coddy-agent"
+	local mod="github.com/EvilFreelancer/${PN}"
 	local -a tags=()
 	local t flag
 
