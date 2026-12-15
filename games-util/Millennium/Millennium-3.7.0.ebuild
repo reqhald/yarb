@@ -93,7 +93,7 @@ SRC_URI="
 	https://github.com/reqhald/Millennium/releases/download/v${MY_PV}/${P}-bun-node_modules.tar.zst
 	${CARGO_CRATE_URIS}
 "
-S="${WORKDIR}/Millennium-${MY_PV}"
+S="${WORKDIR}/${PN}-${MY_PV}"
 
 LICENSE="MIT"
 # Dependent crate licenses
