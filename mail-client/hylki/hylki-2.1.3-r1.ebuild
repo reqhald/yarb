@@ -569,6 +569,7 @@ src_install() {
 	doins -r data/icons
 
 	domenu data/co.hyprlab.Hylki.desktop
+	domenu data/co.hyprlab.Hylki.Calendar.desktop
 
 	insinto /usr/share/metainfo
 	doins data/co.hyprlab.Hylki.metainfo.xml
