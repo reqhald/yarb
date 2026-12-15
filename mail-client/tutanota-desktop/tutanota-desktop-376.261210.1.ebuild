@@ -155,8 +155,9 @@ BDEPEND="
 	>=net-libs/nodejs-24.17.0
 "
 # The app build compiles libs/webassembly/{argon2,liboqs} with emscripten's
-# emcc (upstream CI pins 3.1.59 via emsdk); emscripten is not in the tree, so
-# it must be on PATH. node-gyp uses the python3 that portage itself guarantees.
+# emcc (upstream CI pins 3.1.59 via emsdk); emscripten is not packaged, so
+# src_compile picks up an emsdk from $EMSDK or /opt/emsdk. node-gyp uses the
+# python3 that portage itself guarantees.
 
 src_unpack() {
 	cargo_src_unpack
@@ -178,6 +179,8 @@ src_prepare() {
 	cp -a "${WORKDIR}"/Signal-FTS5-Extension-* "${S}"/libs/Signal-FTS5-Extension || die
 	# Build against the installed Electron instead of downloading one
 	eapply "${FILESDIR}"/tutanota-desktop-electrondist.patch
+	# upstream 9bcc2c0d: -c takes an optional value again
+	eapply "${FILESDIR}"/tutanota-desktop-fix-custom-desktop-release.patch
 }
 
 src_compile() {
@@ -193,8 +196,20 @@ src_compile() {
 	local -x npm_config_nodedir="/opt/electron-bin-45/node_headers"
 	local -x HOME="${T}/home"
 	mkdir -p "${HOME}"
+	# The app build compiles the wasm libs with emcc; emscripten is not
+	# packaged, so take an emsdk install from $EMSDK or /opt/emsdk
+	if ! command -v emcc >/dev/null; then
+		local emsdk="${EMSDK:-/opt/emsdk}"
+		if [[ -x "${emsdk}/upstream/emscripten/emcc" ]]; then
+			PATH="${emsdk}/upstream/bin:${emsdk}/upstream/emscripten:${PATH}"
+		else
+			eerror "emcc not found; install emscripten via emsdk and set EMSDK or use /opt/emsdk"
+			die "emscripten (emsdk) is required for the wasm build"
+		fi
+	fi
 	pushd "${S}" >/dev/null || die
-	node desktop --custom-desktop-release --unpacked || die
+	# -c takes an optional value, so it must follow the stage positional
+	node desktop prod --custom-desktop-release --unpacked || die
 	popd >/dev/null || die
 }
 
