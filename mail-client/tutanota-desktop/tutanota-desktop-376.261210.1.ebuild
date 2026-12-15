@@ -3,6 +3,10 @@
 
 EAPI=8
 
+ARGON2_SHA="f57e61e19229e23c4445b85494dbf7c07de721cb"
+LIBOQS_SHA="f4b96220e4bd208895172acc4fedb5a191d9f5b1"
+FTS5_SHA="200f65e9a5111c8f7b19fd884f4c942b61a1579b"
+
 # CRATES/GIT_CRATES generated with pycargoebuild 0.17.2 for the two cargo
 # projects the desktop build compiles: node_modules/@signalapp/sqlcipher/deps/extension
 # and libs/Signal-FTS5-Extension (the Rust workspace members are mobile-only).
@@ -97,17 +101,13 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[signal-tokenizer]='https://github.com/tutao/Signal-FTS5-Extension;200f65e9a5111c8f7b19fd884f4c942b61a1579b;Signal-FTS5-Extension-%commit%'
+	[signal-tokenizer]="https://github.com/tutao/Signal-FTS5-Extension;${FTS5_SHA};Signal-FTS5-Extension-%commit%"
 )
 
 inherit cargo desktop xdg pax-utils
 
 DESCRIPTION="Desktop client for Tuta (formerly Tutanota), the secure email service"
 HOMEPAGE="https://tuta.com/secure-email"
-
-ARGON2_SHA="f57e61e19229e23c4445b85494dbf7c07de721cb"
-LIBOQS_SHA="f4b96220e4bd208895172acc4fedb5a191d9f5b1"
-FTS5_SHA="200f65e9a5111c8f7b19fd884f4c942b61a1579b"
 
 SRC_URI="
 	https://github.com/tutao/tutanota/archive/refs/tags/tutanota-desktop-release-${PV}.tar.gz -> ${P}.tar.gz
@@ -152,7 +152,6 @@ RDEPEND="
 "
 BDEPEND="
 	app-arch/zstd
-	dev-lang/rust
 	dev-util/electron-bin:45
 	>=net-libs/nodejs-24.17.0
 "
@@ -209,19 +208,10 @@ src_install() {
 
 	dosym -r /opt/tutanota-desktop/tutanota-desktop /usr/bin/tutanota-desktop
 
-	cat > "${T}"/tutanota-desktop.desktop <<- EOF
-		[Desktop Entry]
-		Name=Tuta
-		Comment=Secure email client
-		Exec=/usr/bin/tutanota-desktop %U
-		Icon=tutanota-desktop
-		Terminal=false
-		Type=Application
-		Categories=Network;Email;
-		MimeType=x-scheme-handler/mailto;
-		StartupWMClass=tutanota-desktop
-	EOF
-	domenu "${T}"/tutanota-desktop.desktop
+	make_desktop_entry --eapi9 /usr/bin/tutanota-desktop -d tutanota-desktop \
+		-n Tuta -i tutanota-desktop -c "Network;Email" -C "Secure email client" \
+		-e "MimeType=x-scheme-handler/mailto;" -e "Terminal=false" \
+		-e "StartupWMClass=tutanota-desktop" -a "%U"
 
 	local size
 	for size in 16 24 32 48 64 128 256 512; do
