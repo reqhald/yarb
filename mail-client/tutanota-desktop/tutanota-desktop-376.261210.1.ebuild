@@ -114,7 +114,6 @@ SRC_URI="
 	https://github.com/reqhald/tutanota/releases/download/tutanota-desktop-release-${PV}/tutanota-${PV}-node_modules.tar.zst
 	https://github.com/P-H-C/phc-winner-argon2/archive/${ARGON2_SHA}.tar.gz -> phc-winner-argon2-${ARGON2_SHA}.tar.gz
 	https://github.com/open-quantum-safe/liboqs/archive/${LIBOQS_SHA}.tar.gz -> liboqs-${LIBOQS_SHA}.tar.gz
-	https://github.com/tutao/Signal-FTS5-Extension/archive/${FTS5_SHA}.tar.gz -> signal-fts5-${FTS5_SHA}.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
@@ -174,7 +173,9 @@ src_prepare() {
 	rm -rf "${S}"/libs/webassembly/liboqs
 	mv "${WORKDIR}"/liboqs-* "${S}"/libs/webassembly/liboqs || die
 	rm -rf "${S}"/libs/Signal-FTS5-Extension
-	mv "${WORKDIR}"/Signal-FTS5-Extension-* "${S}"/libs/Signal-FTS5-Extension || die
+	# copy, do not move: cargo's [patch] for signal-tokenizer (see GIT_CRATES)
+	# points at the unpack in ${WORKDIR} and must survive
+	cp -a "${WORKDIR}"/Signal-FTS5-Extension-* "${S}"/libs/Signal-FTS5-Extension || die
 	# Build against the installed Electron instead of downloading one
 	eapply "${FILESDIR}"/tutanota-desktop-electrondist.patch
 }
