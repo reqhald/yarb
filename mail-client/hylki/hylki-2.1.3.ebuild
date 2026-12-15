@@ -526,10 +526,12 @@ SRC_URI="
 	${CARGO_CRATE_URIS}
 "
 
-LICENSE="
-	AGPL-3+
-	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD
-	CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0 ZLIB
+LICENSE="AGPL-3+"
+# Dependent crate licenses
+LICENSE+="
+	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD Boost-1.0
+	CDLA-Permissive-2.0 ISC LGPL-2+ MIT MPL-2.0 Unicode-3.0 Unlicense
+	ZLIB BZIP2
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -556,6 +558,8 @@ src_prepare() {
 	default
 	# Use system sqlite instead of bundled
 	sed -i 's/features = \["bundled"\]/features = []/' Cargo.toml || die
+	# Remove unnecessary flatpak helper
+	rm src/bin/hylki-flatpak-spawn.rs
 }
 
 src_install() {
