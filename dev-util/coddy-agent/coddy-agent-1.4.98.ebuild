@@ -47,7 +47,7 @@ src_install() {
 	dobin build/coddy
 	doman packaging/man/coddy.1
 	systemd_douserunit packaging/systemd/coddy.service
-	newbashcomp packaging/completions/coddy.bash "${PN}"
-	newzshcomp packaging/completions/coddy.zsh "_${PN}"
+	newbashcomp packaging/completions/coddy.bash "coddy"
+	newzshcomp packaging/completions/coddy.zsh "_coddy"
 	dodoc config.example.yaml
 }
