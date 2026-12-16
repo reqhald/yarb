@@ -152,12 +152,12 @@ RDEPEND="
 BDEPEND="
 	app-arch/zstd
 	dev-util/electron-bin:45
+	dev-util/emscripten
 	>=net-libs/nodejs-24.17.0
 "
 # The app build compiles libs/webassembly/{argon2,liboqs} with emscripten's
-# emcc (upstream CI pins 3.1.59 via emsdk); emscripten is not packaged, so
-# src_compile picks up an emsdk from $EMSDK or /opt/emsdk. node-gyp uses the
-# python3 that portage itself guarantees.
+# emcc (upstream CI pins 3.1.59; dev-util/emscripten ships 7.0.0). node-gyp
+# uses the python3 that portage itself guarantees.
 
 src_unpack() {
 	cargo_src_unpack
@@ -196,17 +196,10 @@ src_compile() {
 	local -x npm_config_nodedir="/opt/electron-bin-45/node_headers"
 	local -x HOME="${T}/home"
 	mkdir -p "${HOME}"
-	# The app build compiles the wasm libs with emcc; emscripten is not
-	# packaged, so take an emsdk install from $EMSDK or /opt/emsdk
-	if ! command -v emcc >/dev/null; then
-		local emsdk="${EMSDK:-/opt/emsdk}"
-		if [[ -x "${emsdk}/upstream/emscripten/emcc" ]]; then
-			PATH="${emsdk}/upstream/bin:${emsdk}/upstream/emscripten:${PATH}"
-		else
-			eerror "emcc not found; install emscripten via emsdk and set EMSDK or use /opt/emsdk"
-			die "emscripten (emsdk) is required for the wasm build"
-		fi
-	fi
+	# The emscripten package ships a frozen cache; the wasm build needs to
+	# materialize LTO sysroot objects into a writable one
+	local -x EM_CACHE="${T}/em-cache"
+	local -x EM_FROZEN_CACHE=0
 	pushd "${S}" >/dev/null || die
 	# -c takes an optional value, so it must follow the stage positional
 	node desktop prod --custom-desktop-release --unpacked || die
