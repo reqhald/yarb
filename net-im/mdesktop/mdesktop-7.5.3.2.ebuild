@@ -162,6 +162,23 @@ src_prepare() {
 		has "${x##*/}" "${keep[@]}" || rm -r "${x}" || die
 	done
 
+	# tgcalls' desktop_capturer includes libyuv through the bundled
+	# third_party/libyuv layout, which does not exist with a system tg_owt,
+	# and upstream libyuv has no libyuv.h umbrella header anyway. Map that
+	# include onto the system libyuv headers; lib_tgcalls already has
+	# ThirdParty/tgcalls on its include path.
+	local lydir="Telegram/ThirdParty/tgcalls/third_party/libyuv/include"
+	mkdir -p "${lydir}" || die
+	cat > "${lydir}/libyuv.h" <<-'EOF' || die
+		#pragma once
+		#include <libyuv/basic_types.h>
+		#include <libyuv/convert.h>
+		#include <libyuv/rotate.h>
+		#include <libyuv/scale.h>
+		#include <libyuv/scale_argb.h>
+		#include <libyuv/video_common.h>
+	EOF
+
 	# openh264 and vpx are used only for bundled ffmpeg, which is not
 	# built. opus cannot be emptied: lib_tgcalls links the target directly,
 	# so point it at the system library.
