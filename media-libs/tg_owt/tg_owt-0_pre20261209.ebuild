@@ -40,7 +40,7 @@ RDEPEND="
 	media-libs/openh264:=
 	media-libs/opus
 	media-video/ffmpeg:=
-	net-libs/libsrtp
+	>=net-libs/libsrtp-2.8.0:=
 	screencast? (
 		dev-libs/glib:2
 		media-video/pipewire:=
