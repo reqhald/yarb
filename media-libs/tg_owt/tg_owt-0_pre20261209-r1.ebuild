@@ -76,6 +76,12 @@ PATCHES=(
 	# bare `nullptr_t` instead of `std::nullptr_t`, which fails to compile
 	# (5 rtc_base/ssl* TUs). Not yet fixed upstream as of 20261209.
 	"${FILESDIR}/tg_owt-0_pre20261209-nullptr-typo.patch"
+	# clang 23 miscomputes is_constructible<T>() (empty argument list) for
+	# nested aggregates whose enclosing class has data members, so the
+	# no-argument std::optional::emplace() in rtp_config.cc fails to
+	# compile (g++ 16 and older clang are unaffected). Pass the value
+	# explicitly instead.
+	"${FILESDIR}/tg_owt-0_pre20261209-clang23-optional-emplace.patch"
 	# Not needed anymore: this snapshot no longer uses the absl::Nonnull<> /
 	# absl::MaybeNull<> template annotations removed in abseil-cpp-20250814.
 	#"${FILESDIR}/0001-Replace-absl-template-nullability-annotations.patch"
