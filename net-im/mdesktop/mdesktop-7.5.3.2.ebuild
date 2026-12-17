@@ -720,11 +720,19 @@ src_prepare() {
 		has "${x##*/}" "${keep[@]}" || rm -r "${x}" || die
 	done
 
-	# These libraries are used only for bundled ffmpeg, and don't need to be
-	# available during build.
+	# openh264 and vpx are used only for bundled ffmpeg, which is not
+	# built. opus cannot be emptied: lib_tgcalls links the target directly,
+	# so point it at the system library.
 	: > cmake/external/openh264/CMakeLists.txt || die
-	: > cmake/external/opus/CMakeLists.txt || die
 	: > cmake/external/vpx/CMakeLists.txt || die
+	cat > cmake/external/opus/CMakeLists.txt <<-'EOF' || die
+		add_library(external_opus INTERFACE IMPORTED GLOBAL)
+		add_library(desktop-app::external_opus ALIAS external_opus)
+
+		find_package(PkgConfig REQUIRED)
+		pkg_check_modules(DESKTOP_APP_OPUS REQUIRED IMPORTED_TARGET opus)
+		target_link_libraries(external_opus INTERFACE PkgConfig::DESKTOP_APP_OPUS)
+	EOF
 
 	# Control libdispatch dependency from here, as there's no
 	# CMAKE_DISABLE_FIND_PACKAGE for find_library
