@@ -289,7 +289,7 @@ inherit xdg cargo cmake python-any-r1 optfeature flag-o-matic
 DESCRIPTION="Mercurygram Desktop - unofficial privacy-focused fork of Telegram Desktop"
 HOMEPAGE="https://github.com/Mercurygram/mdesktop"
 
-MY_P="mdesktop-${PV}-full"
+MY_P="tdesktop-${PV}-full"
 # Pinned by Telegram/build/prepare/prepare.py
 TLOTTIE_COMMIT="92df98dc209bc39b1e567ec74a8c86a0af5239de"
 WALLET_ENGINE_COMMIT="e59e0d89d7ee90c388bf36e3334c5b276f396697"
@@ -440,13 +440,11 @@ src_prepare() {
 
 	# Greedily remove ThirdParty directories, keep only ones that interest us
 	local keep=(
-		cmark-gfm  # Patched, not maintained by upstream anymore
 		libprisma  # Telegram-specific library, no stable releases
 		tgcalls  # Telegram-specific library, no stable releases
 		twidget  # Telegram-specific litehtml fork and renderer, no stable releases
 		widget-sandbox  # Telegram-specific library with a QuickJS fork, no stable releases
 		xdg-desktop-portal  # Only a few xml files are used with gdbus-codegen
-		MicroTeX  # Telegram-specific fork, no stable releases
 		nova-safe  # Telegram-specific Nova JS engine fork, no stable releases
 		zxcvbn  # Always bundled, see Telegram/cmake/lib_zxcvbn.cmake
 	)
@@ -482,14 +480,6 @@ src_prepare() {
 	rm cmake/external/glib/cppgir/expected-lite/example/CMakeLists.txt || die
 	rm cmake/external/glib/cppgir/expected-lite/test/CMakeLists.txt || die
 	rm cmake/external/glib/cppgir/expected-lite/CMakeLists.txt || die
-
-	# Patch around CMake 4 requirement in cmark-gfm
-	# (this patch is only valid with -DCMARK_TESTS=OFF, which telegram sets)
-	grep -q '^cmake_minimum_required(VERSION 3.0)$' \
-		Telegram/ThirdParty/cmark-gfm/CMakeLists.txt \
-		|| die 'Stale cmake patch, remove me'
-	sed -e '/^cmake_minimum_required(/s/3.0/4.0/' \
-		-i Telegram/ThirdParty/cmark-gfm/CMakeLists.txt || die
 
 	# The widget helper's cargo build gets its own CARGO_HOME, which would
 	# hide the vendored crates from cargo.eclass
