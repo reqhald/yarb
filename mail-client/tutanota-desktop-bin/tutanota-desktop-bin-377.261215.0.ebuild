@@ -79,8 +79,10 @@ src_install() {
 	insinto "${install_dir}"
 	doins -r squashfs-root/.
 
-	fperms +x "${install_dir}/tutanota-desktop"
-	fperms +x "${install_dir}/chrome_crashpad_handler"
+	local f
+	for f in tutanota-desktop chrome_crashpad_handler libffmpeg.so libvk_swiftshader.so libvulkan.so.1; do
+		fperms +x "${install_dir}/${f}"
+	done
 	fperms 4755 "${install_dir}/chrome-sandbox"
 
 	rm -rf "${ED}${install_dir}"/{AppRun,usr,tutanota-desktop.desktop,*.png} || die
