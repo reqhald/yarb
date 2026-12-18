@@ -9,7 +9,7 @@ CRATES="
 	ahash@0.8.12
 	aho-corasick@1.1.4
 	allocator-api2@0.2.21
-	ammonia@4.1.4
+	ammonia@4.1.10
 	android_system_properties@0.1.5
 	annotate-snippets@0.11.5
 	anstream@1.0.1
@@ -47,6 +47,7 @@ CRATES="
 	bitflags@2.13.0
 	blake2@0.10.6
 	block-buffer@0.10.4
+	block-buffer@0.12.2
 	block-padding@0.3.3
 	block@0.1.6
 	blocking@1.6.2
@@ -72,12 +73,18 @@ CRATES="
 	compression-codecs@0.4.38
 	compression-core@0.4.32
 	concurrent-queue@2.5.0
+	const-oid@0.10.3
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
 	crc32fast@1.5.0
+	crossbeam-channel@0.5.17
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-queue@0.3.14
 	crossbeam-utils@0.8.21
+	crossbeam@0.8.5
 	crypto-common@0.1.7
 	crypto-common@0.2.2
 	css-inline@0.21.2
@@ -102,7 +109,7 @@ CRATES="
 	dtoa@1.0.11
 	dyn-clone@1.0.20
 	either@1.19.0
-	email-encoding@0.4.1
+	email-encoding@0.4.4
 	email_address@0.2.9
 	ena@0.14.4
 	encoding_rs@0.8.35
@@ -130,7 +137,7 @@ CRATES="
 	foldhash@0.1.5
 	foreign-types-shared@0.1.1
 	foreign-types@0.3.2
-	form_urlencoded@1.2.2
+	form_urlencoded@1.2.3
 	fragile@2.1.0
 	futures-channel@0.3.32
 	futures-core@0.3.32
@@ -147,6 +154,7 @@ CRATES="
 	gdk4-sys@0.9.6
 	gdk4@0.9.6
 	generic-array@0.14.7
+	gethostname@1.1.0
 	getrandom@0.2.17
 	getrandom@0.4.3
 	gettext-rs@0.8.0
@@ -209,7 +217,7 @@ CRATES="
 	lalrpop-util@0.23.2
 	lalrpop@0.23.2
 	lazy_static@1.5.0
-	lettre@0.11.22
+	lettre@0.11.26
 	libadwaita-sys@0.7.2
 	libadwaita@0.7.2
 	libbz2-rs-sys@0.2.7
@@ -253,6 +261,7 @@ CRATES="
 	num-rational@0.4.2
 	num-traits@0.2.19
 	num@0.4.3
+	num_cpus@1.17.0
 	objc-foundation@0.1.1
 	objc@0.2.7
 	objc_id@0.1.1
@@ -303,7 +312,7 @@ CRATES="
 	proc-macro2@1.0.106
 	psm@0.1.31
 	pulldown-cmark-escape@0.11.0
-	pulldown-cmark@0.13.4
+	pulldown-cmark@0.13.6
 	quick-xml@0.41.0
 	quote@1.0.46
 	quoted_printable@0.5.2
@@ -323,14 +332,14 @@ CRATES="
 	relm4@0.9.1
 	rfc2047-decoder@1.1.2
 	ring@0.17.14
-	rmcp-macros@3.8.0
-	rmcp@3.8.0
+	rmcp-macros@3.15.0
+	rmcp@3.15.0
 	rusqlite@0.32.1
 	rustc-hash@2.1.3
 	rustc_version@0.4.1
 	rustix@1.1.4
 	rustls-pki-types@1.14.1
-	rustls-webpki@0.103.15
+	rustls-webpki@0.103.17
 	rustls@0.23.46
 	rustversion@1.0.22
 	same-file@1.0.6
@@ -345,14 +354,17 @@ CRATES="
 	selectors@0.40.0
 	self_cell@1.2.2
 	semver@1.0.28
+	sequoia-cert-store@0.7.7
 	sequoia-keystore-backend@0.7.0
 	sequoia-keystore-softkeys@0.7.3
-	sequoia-openpgp@2.5.1
+	sequoia-openpgp@2.6.0
+	sequoia-wot@0.15.4
 	serde@1.0.228
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_derive_internals@0.30.0
-	serde_json@1.0.150
+	serde_json@1.0.157
+	serde_path_to_error@0.1.20
 	serde_repr@0.1.20
 	serde_spanned@0.6.9
 	serde_spanned@1.1.1
@@ -360,6 +372,7 @@ CRATES="
 	sha1@0.10.6
 	sha1collisiondetection@0.3.4
 	sha2@0.10.9
+	sha2@0.11.3
 	sha3@0.12.0
 	sharded-slab@0.1.7
 	shlex@1.3.0
@@ -399,6 +412,7 @@ CRATES="
 	thiserror@2.0.18
 	thread_local@1.1.9
 	tinystr@0.8.3
+	tinyvec@1.13.3
 	tokio-macros@2.7.0
 	tokio-native-tls@0.3.1
 	tokio-stream@0.1.19
@@ -422,13 +436,15 @@ CRATES="
 	typenum@1.20.1
 	uds_windows@1.2.1
 	unicase@2.9.0
+	unicode-general-category@1.1.0
 	unicode-ident@1.0.24
+	unicode-normalization@0.1.26
 	unicode-segmentation@1.13.3
 	unicode-width@0.2.3
 	unicode-xid@0.2.6
 	untrusted@0.9.0
 	ureq@2.12.1
-	url@2.5.8
+	url@2.5.9
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.26.0
@@ -451,7 +467,7 @@ CRATES="
 	webkit6-sys@0.4.0
 	webkit6@0.4.0
 	webpki-roots@0.26.11
-	webpki-roots@1.0.8
+	webpki-roots@1.0.12
 	whatlang@0.18.0
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
