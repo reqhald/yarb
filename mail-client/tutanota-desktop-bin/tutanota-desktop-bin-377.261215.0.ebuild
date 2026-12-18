@@ -85,7 +85,7 @@ src_install() {
 	done
 	fperms 4755 "${install_dir}/chrome-sandbox"
 
-	rm -rf "${ED}/${install_dir}"/{AppRun,usr,tutanota-desktop.desktop,*.png,.DirIcon} || die
+	rm -rf "${install_dir}"/{AppRun,usr,tutanota-desktop.desktop,*.png,.DirIcon} || die
 
 	dosym "${ED}/${install_dir}/tutanota-desktop" /usr/bin/tutanota-desktop
 
