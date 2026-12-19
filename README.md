@@ -14,8 +14,8 @@ copies of upstream ebuilds that I carry with local modifications.
 
 ## Installation
 
-The overlay depends on both `gentoo` and `guru` as masters, so make sure you have
-[::guru](https://github.com/gentoo-mirror/guru) configured as well.
+The overlay depends on `gentoo`, `pg_overlay` (for media-libs/tg_owt) and `guru` as masters, so make sure you have
+them configured as well.
 
 With [eselect-repo](https://github.com/Status-Quo/eselect-repo):
 
