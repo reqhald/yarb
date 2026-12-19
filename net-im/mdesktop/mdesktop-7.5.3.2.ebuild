@@ -67,7 +67,7 @@ CDEPEND="
 	media-libs/libjpeg-turbo:=
 	media-libs/openal
 	media-libs/rnnoise:=
-	>=media-libs/tg_owt-0_pre20241202:=[screencast=,X=]
+	>=media-libs/tg_owt-0_pre20261209:=[screencast=,X=]
 	>=media-video/ffmpeg-6:=[opus,vpx,x264]
 	net-libs/tdlib:=[tde2e]
 	sys-apps/hwloc:=
