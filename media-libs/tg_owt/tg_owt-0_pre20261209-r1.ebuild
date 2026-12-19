@@ -27,7 +27,6 @@ IUSE="screencast +X"
 #  dependent package, failure to do so will change the ABI in the header files.
 
 # Bundled libs:
-# - libyuv (no stable versioning, www-client/chromium and media-libs/libvpx bundle it)
 # - pffft (no stable versioning, patched)
 RDEPEND="
 	>=dev-cpp/abseil-cpp-20260817.0:=
@@ -37,7 +36,7 @@ RDEPEND="
 	media-libs/dav1d
 	media-libs/libjpeg-turbo:=
 	>=media-libs/libvpx-1.10.0:=
-	media-libs/libyuv
+	>=media-libs/libyuv-1991
 	media-libs/openh264:=
 	media-libs/opus
 	media-video/ffmpeg:=
@@ -72,19 +71,8 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/patch-cmake-crc32c-external.patch"
 	"${FILESDIR}/system-libyuv.patch"
-	# Upstream typo: a deprecated SSLStreamAdapter::Create overload uses a
-	# bare `nullptr_t` instead of `std::nullptr_t`, which fails to compile
-	# (5 rtc_base/ssl* TUs). Not yet fixed upstream as of 20261209.
 	"${FILESDIR}/tg_owt-0_pre20261209-nullptr-typo.patch"
-	# clang 23 miscomputes is_constructible<T>() (empty argument list) for
-	# nested aggregates whose enclosing class has data members, so the
-	# no-argument std::optional::emplace() in rtp_config.cc fails to
-	# compile (g++ 16 and older clang are unaffected). Pass the value
-	# explicitly instead.
 	"${FILESDIR}/tg_owt-0_pre20261209-clang23-optional-emplace.patch"
-	# Not needed anymore: this snapshot no longer uses the absl::Nonnull<> /
-	# absl::MaybeNull<> template annotations removed in abseil-cpp-20250814.
-	#"${FILESDIR}/0001-Replace-absl-template-nullability-annotations.patch"
 )
 
 src_unpack() {
