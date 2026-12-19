@@ -634,7 +634,6 @@ IUSE="+gui +cli"
 REQUIRED_USE="|| ( gui cli )"
 DEPEND="dev-util/android-tools"
 RDEPEND="${DEPEND}"
-BDEPEND=""
 
 src_prepare() {
 	default
@@ -650,4 +649,3 @@ src_install() {
 		make_desktop_entry uad-ng 'Universal Android Deebloater NG' uad-ng.png Utility
 	fi
 }
-
