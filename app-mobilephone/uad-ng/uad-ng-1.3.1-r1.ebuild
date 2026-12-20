@@ -646,6 +646,6 @@ src_install() {
 	if use gui; then
 		dobin target/release/uad-ng
 		newicon -s scalable resources/assets/logo-light.png uad-ng.png
-		make_desktop_entry uad-ng 'Universal Android Deebloater NG' uad-ng.png Utility
+		make_desktop_entry uad-ng 'Universal Android Debloater NG' uad-ng.png Utility
 	fi
 }
