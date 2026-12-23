@@ -685,6 +685,8 @@ src_prepare() {
 	sed -i 's|^vendored-openssl = \["sqlcipher", "rusqlite/bundled-sqlcipher-vendored-openssl"\]$|vendored-openssl = ["sqlcipher"]|' \
 		"${S}"/rust/Cargo.toml || die
 	sed -i 's/--offline --locked/--offline/' "${S}"/CMakeLists.txt || die
+	sed -i 's|INTERFACE_INCLUDE_DIRECTORIES "${_rust_dir}/include"|& INTERFACE_LINK_LIBRARIES "sqlcipher"|' \
+		"${S}"/CMakeLists.txt || die
 	cmake_src_prepare
 }
 
