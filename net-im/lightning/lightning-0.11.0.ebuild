@@ -671,7 +671,7 @@ RDEPEND="${COMMON_DEPEND}
 	>=media-video/pipewire-1.6
 "
 
-PATCHES=( "${FILESDIR}/lightning-system-rnnoise.patch" )
+PATCHES=( "${FILESDIR}/lightning-system-rnnoise.patch" "${FILESDIR}/lightning-hex-escape-fix.patch" )
 
 BDEPEND="
 	virtual/pkgconfig
