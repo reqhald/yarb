@@ -679,12 +679,12 @@ BDEPEND="
 "
 
 src_prepare() {
-	default
 	sed -i 's|^sqlcipher = \["rusqlite/bundled-sqlcipher"\]$|sqlcipher = ["rusqlite/sqlcipher"]|' \
 		"${S}"/rust/Cargo.toml || die
 	sed -i 's/"sqlite", "bundled-sqlite",/"sqlite",/' "${S}"/rust/Cargo.toml || die
 	sed -i 's|^vendored-openssl = \["sqlcipher", "rusqlite/bundled-sqlcipher-vendored-openssl"\]$|vendored-openssl = ["sqlcipher"]|' \
 		"${S}"/rust/Cargo.toml || die
+	cmake_src_prepare
 }
 
 src_configure() {
