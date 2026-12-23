@@ -628,7 +628,7 @@ SRC_URI="
 	${CARGO_CRATE_URIS}
 "
 
-RELEASE_COMMIT="8233cdb2dea045c281f07d89e2e16f8ff8a68fb0" #Don't forget to update this
+RELEASE_COMMIT="9ab7fed6684c449b52af823fabaf5c6df447c900" # Don't forget to update this
 
 LICENSE="|| ( Apache-2.0 MIT ) GPL-3+ BSD"
 # Dependent crate licenses
@@ -638,7 +638,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+rnnoise deepfilter +keyring test"
+IUSE="rnnoise deepfilter +keyring ocr whisper llama test"
 RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
@@ -652,6 +652,9 @@ COMMON_DEPEND="
 	>=dev-qt/qtimageformats-6.11:6=
 	keyring? ( app-crypt/libsecret:= )
 	rnnoise? ( >=media-libs/rnnoise-0.2 )
+	ocr? ( app-text/tesseract:0/= media-libs/leptonica:0/= )
+	whisper? ( >=app-accessibility/whisper-cpp-1.9.2 )
+	llama? ( sci-ml/llama-cpp )
 "
 
 DEPEND="${COMMON_DEPEND}"
@@ -671,7 +674,7 @@ RDEPEND="${COMMON_DEPEND}
 	>=media-video/pipewire-1.6
 "
 
-PATCHES=( "${FILESDIR}/lightning-system-rnnoise.patch" "${FILESDIR}/lightning-hex-escape-fix.patch" )
+PATCHES=( "${FILESDIR}/lightning-system-rnnoise.patch" )
 
 BDEPEND="
 	virtual/pkgconfig
@@ -691,6 +694,11 @@ src_prepare() {
 }
 
 src_configure() {
+	local enable_local_ai=OFF
+	if use ocr || use whisper || use llama; then
+		enable_local_ai=ON
+	fi
+	local -x PKG_CONFIG_PATH="${EPREFIX}/usr/$(get_libdir)/llama.cpp/pkgconfig:${EPREFIX}/usr/$(get_libdir)/whisper.cpp/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 	local mycmakeargs=(
 		-DENABLE_RUST_SDK_BACKEND=ON
 		-DLIGHTNING_RUST_ONLY=ON
@@ -700,6 +708,12 @@ src_configure() {
 		-DLIGHTNING_REQUIRE_WEBRTC=ON
 		-DLIGHTNING_ENABLE_RNNOISE=$(usex rnnoise)
 		-DLIGHTNING_ENABLE_DEEPFILTERNET=$(usex deepfilter)
+		-DLIGHTNING_ENABLE_LOCAL_AI=${enable_local_ai}
+		-DLIGHTNING_AI_LLAMA=$(usex llama)
+		-DLIGHTNING_AI_WHISPER=$(usex whisper)
+		-DLIGHTNING_AI_TESSERACT=$(usex ocr)
+		-DLIGHTNING_AI_BERGAMOT=OFF
+		"-DCMAKE_INSTALL_RPATH=${EPREFIX}/usr/$(get_libdir)/llama.cpp;${EPREFIX}/usr/$(get_libdir)/whisper.cpp"
 		-DLIGHTNING_SOURCE_SHA=${RELEASE_COMMIT}
 	)
 

@@ -26,6 +26,18 @@
 			Store Matrix secrets in the system keyring via
 			<pkg>app-crypt/libsecret</pkg>
 		</flag>
+		<flag name="ocr">
+			Build the experimental local AI OCR runtime against system
+			Tesseract (<pkg>app-text/tesseract</pkg>, <pkg>media-libs/leptonica</pkg>)
+		</flag>
+		<flag name="whisper">
+			Build the experimental local AI transcription runtime against
+			system whisper.cpp (<pkg>app-accessibility/whisper-cpp</pkg>)
+		</flag>
+		<flag name="llama">
+			Build the experimental local AI summarization runtime against
+			system llama.cpp (<pkg>sci-ml/llama-cpp</pkg>)
+		</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">Mizerd/lightning</remote-id>
