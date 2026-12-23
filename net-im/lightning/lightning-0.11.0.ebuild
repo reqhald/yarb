@@ -7,83 +7,100 @@ CRATES="
 	accessory@2.1.0
 	adler2@2.0.1
 	aead@0.5.2
+	aead@0.6.1
+	aes-gcm@0.10.3
 	aes@0.8.4
+	aes@0.9.4
+	age-core@0.12.0
+	age@0.12.1
 	ahash@0.8.12
 	aho-corasick@1.1.4
 	android_system_properties@0.1.5
 	anyhow@1.0.103
 	anymap2@0.13.0
 	anymap3@1.1.0
-	aquamarine@0.6.0
+	arc-swap@1.9.2
 	archery@1.2.2
-	arrayref@0.3.9
 	arrayvec@0.7.8
 	as_variant@1.3.0
 	assert-json-diff@2.0.2
-	assert_matches2@0.1.2
 	assert_matches@1.5.0
 	assign@1.1.1
-	async-channel@2.5.0
 	async-compression@0.4.42
-	async-once-cell@0.5.4
 	async-rx@0.2.1
 	async-stream-impl@0.3.6
 	async-stream@0.3.6
-	async-trait@0.1.89
+	async-trait@0.1.92
 	async_cell@0.2.3
 	atomic-waker@1.1.2
 	autocfg@1.5.1
+	automerge@0.12.0
 	aws-lc-rs@1.19.0
 	aws-lc-sys@0.47.0
 	backon@1.6.0
+	base16ct@0.2.0
+	base16ct@1.0.0
 	base64@0.21.7
 	base64@0.22.1
+	base64@0.23.1
 	base64ct@1.8.3
+	basic-toml@0.1.10
+	bech32@0.11.1
 	bit-set@0.5.3
 	bit-vec@0.6.3
-	bitflags@2.13.0
-	bitmaps@3.2.1
-	blake3@1.8.5
+	bitflags@2.13.2
+	blake3@1.8.8
 	block-buffer@0.10.4
-	block-padding@0.3.3
+	block-buffer@0.12.1
+	block-padding@0.4.2
+	borsh@1.8.1
 	bs58@0.5.1
 	bumpalo@3.20.3
+	bytemuck@1.25.2
 	byteorder@1.5.0
-	bytes@1.12.0
-	bytesize@2.4.2
+	bytes@1.12.2
+	bytesize@2.7.0
 	cast@0.3.0
-	cbc@0.1.2
+	cbc@0.2.1
 	cc@1.2.66
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
 	chacha20@0.10.1
 	chacha20@0.9.1
 	chacha20poly1305@0.10.1
+	chacha20poly1305@0.11.0
 	chrono@0.4.45
 	cipher@0.4.4
+	cipher@0.5.2
 	cmake@0.1.58
+	cmov@0.5.4
 	combine@4.6.7
 	compression-codecs@0.4.38
 	compression-core@0.4.32
-	concurrent-queue@2.5.0
-	console@0.16.4
+	const-oid@0.10.3
 	const-oid@0.9.6
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	const_panic@0.2.15
-	constant_time_eq@0.4.2
+	constant_time_eq@0.6.2
+	cookie-factory@0.3.3
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
+	cpubits@0.1.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.0
 	crc32fast@1.5.0
-	crossbeam-utils@0.8.21
 	crunchy@0.2.4
+	crypto-bigint@0.5.5
 	crypto-common@0.1.7
-	ctor@0.2.9
+	crypto-common@0.2.2
+	ctor@1.0.14
+	ctr@0.10.1
 	ctr@0.9.2
+	ctutils@0.4.8
 	curve25519-dalek-derive@0.1.1
 	curve25519-dalek@4.1.3
+	curve25519-dalek@5.1.0
 	data-encoding@2.11.1
 	date_header@1.0.5
 	deadpool-runtime@0.1.4
@@ -91,9 +108,10 @@ CRATES="
 	deadpool-sync@0.2.0
 	deadpool@0.12.3
 	deadpool@0.13.0
-	decancer@3.3.3
+	decancer@4.0.0
 	delegate-display@3.0.0
 	der@0.7.10
+	der@0.8.3
 	deranged@0.5.8
 	derivative@2.2.0
 	derive-new@0.5.9
@@ -102,6 +120,7 @@ CRATES="
 	derive_more@1.0.0
 	derive_more@2.1.1
 	digest@0.10.7
+	digest@0.11.3
 	displaydoc@0.2.6
 	dlv-list@0.5.2
 	doc-comment@0.3.4
@@ -109,39 +128,45 @@ CRATES="
 	dunce@1.0.5
 	dyn-clone@1.0.20
 	dyn-hash@0.2.2
-	ed25519-dalek@2.2.0
-	ed25519@2.2.3
+	ed25519-dalek@3.0.0
+	ed25519@3.0.0
 	either@1.16.0
-	emojis@0.8.2
-	encode_unicode@1.0.0
+	elliptic-curve@0.13.8
+	emojis@0.9.1
 	equivalent@1.0.2
 	errno@0.3.14
-	event-listener-strategy@0.5.4
-	event-listener@5.4.1
-	eyeball-im-util@0.10.0
-	eyeball-im@0.8.0
+	event-listener@5.4.2
+	eyeball-im-util@0.11.0
+	eyeball-im@0.9.1
 	eyeball@0.8.8
 	fallible-iterator@0.3.0
 	fallible-streaming-iterator@0.1.9
 	fancy_constructor@2.1.0
 	fastrand@2.4.1
+	ff@0.13.1
 	fiat-crypto@0.2.9
+	fiat-crypto@0.3.0
 	filetime@0.2.29
+	find-crate@0.6.3
 	find-msvc-tools@0.1.9
 	fixedbitset@0.4.2
 	flate2@1.1.9
+	fluent-bundle@0.16.0
+	fluent-langneg@0.13.1
+	fluent-syntax@0.12.0
+	fluent@0.17.0
 	fnv@1.0.7
-	foldhash@0.1.5
-	form_urlencoded@1.2.2
+	foldhash@0.2.0
+	form_urlencoded@1.2.3
 	fs_extra@1.3.0
-	futures-channel@0.3.32
-	futures-core@0.3.32
-	futures-executor@0.3.32
-	futures-io@0.3.32
-	futures-macro@0.3.32
-	futures-sink@0.3.32
-	futures-task@0.3.32
-	futures-util@0.3.32
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-executor@0.3.34
+	futures-io@0.3.34
+	futures-macro@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
 	futures@0.3.32
 	fuzzy-matcher@0.3.7
 	generator@0.8.9
@@ -149,29 +174,44 @@ CRATES="
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
+	ghash@0.5.1
 	gloo-timers@0.3.0
-	gloo-utils@0.2.0
+	gloo-timers@0.4.1
+	gloo-utils@0.3.1
+	group@0.13.0
 	growable-bloom-filter@2.1.1
 	h2@0.4.15
 	half@2.4.1
 	hashbrown@0.14.5
-	hashbrown@0.15.5
 	hashbrown@0.17.1
-	hashlink@0.10.0
+	hashlink@0.12.2
 	heck@0.4.1
 	heck@0.5.0
 	hermit-abi@0.5.2
+	hex@0.4.3
+	hexane@1.0.0-alpha.5
 	hkdf@0.12.4
+	hkdf@0.13.0
 	hmac@0.12.1
+	hmac@0.13.0
+	hpke@0.12.0
+	hpke@0.14.1
 	html5ever@0.39.0
+	http-auth@0.1.10
 	http-body-util@0.1.3
 	http-body@1.0.1
-	http@1.4.2
+	http@1.5.0
 	httparse@1.10.1
 	httpdate@1.0.3
+	hybrid-array@0.2.3
+	hybrid-array@0.4.15
 	hyper-rustls@0.27.9
 	hyper-util@0.1.20
 	hyper@1.10.1
+	i18n-config@0.4.8
+	i18n-embed-fl@0.10.0
+	i18n-embed-impl@0.8.4
+	i18n-embed@0.16.0
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	icu_collections@2.2.0
@@ -183,36 +223,46 @@ CRATES="
 	icu_provider@2.2.0
 	idna@1.1.0
 	idna_adapter@1.2.2
-	imbl-sized-chunks@0.1.3
-	imbl@6.1.0
+	imbl-sized-chunks@0.2.0
+	imbl@7.0.2
 	impartial-ord@1.0.6
-	include_dir@0.7.4
-	include_dir_macros@0.7.4
-	indexmap@2.14.0
+	indexmap@2.14.2
 	inout@0.1.4
-	insta@1.48.0
+	inout@0.2.6
+	intl-memoizer@0.5.3
+	intl_pluralrules@7.0.2
+	io_tee@0.1.1
 	ipnet@2.12.0
 	itertools@0.10.5
 	itertools@0.11.0
 	itertools@0.12.1
 	itertools@0.13.0
 	itertools@0.14.0
+	itertools@0.15.0
 	itoa@1.0.18
+	jiff-core@1.0.2
+	jiff-static@1.0.3
+	jiff@1.0.3
 	jni-macros@0.22.4
 	jni-sys-macros@0.4.1
 	jni-sys@0.4.1
 	jni@0.22.4
 	jobserver@0.1.34
-	js-sys@0.3.103
+	js-sys@0.3.107
 	js_int@0.2.2
 	js_option@0.2.0
+	keccak@0.1.6
+	kem@0.3.0-pre.0
 	konst@0.4.3
 	kstring@2.0.2
 	language-tags@0.3.2
 	lazy_static@1.5.0
+	leb128@0.2.6
 	libc@0.2.186
 	libm@0.2.11
-	libsqlite3-sys@0.35.0
+	libsqlite3-sys@0.39.1
+	link-section@0.19.4
+	linktime-proc-macro@0.2.3
 	linux-raw-sys@0.12.1
 	liquid-core@0.26.8
 	liquid-derive@0.26.8
@@ -231,34 +281,33 @@ CRATES="
 	maplit@1.0.2
 	markup5ever@0.39.0
 	matchers@0.2.0
-	matrix-pickle-derive@0.2.2
-	matrix-pickle@0.2.2
-	matrix-sdk-base@0.18.0
-	matrix-sdk-common@0.18.0
-	matrix-sdk-crypto@0.18.0
-	matrix-sdk-indexeddb@0.18.0
-	matrix-sdk-qrcode@0.18.0
-	matrix-sdk-sqlite@0.18.0
-	matrix-sdk-store-encryption@0.18.0
-	matrix-sdk-test-macros@0.18.0
-	matrix-sdk-test@0.18.0
-	matrix-sdk-ui@0.18.0
-	matrix-sdk@0.18.0
+	matrix-pickle-derive@0.2.3
+	matrix-pickle@0.2.3
+	matrix-sdk-base@0.20.0
+	matrix-sdk-common@0.20.0
+	matrix-sdk-indexeddb@0.20.0
+	matrix-sdk-qrcode@0.20.0
+	matrix-sdk-store-encryption@0.20.0
+	matrix-sdk-test-macros@0.20.0
+	matrix-sdk-test@0.20.0
+	matrix-sdk-ui@0.20.0
 	matrix_indexed_db_futures@0.7.0
 	matrix_indexed_db_futures_macros_internal@1.0.0
 	matrixmultiply@0.3.11
 	memchr@2.8.2
 	memmap2@0.9.11
 	mime2ext@0.1.54
-	mime@0.3.17
+	mime@0.3.18
 	minicov@0.3.8
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	mio@1.2.1
+	ml-kem@0.2.3
 	multimap@0.10.1
 	ndarray@0.16.1
 	new_debug_unreachable@1.0.6
 	nom@7.1.3
+	nom@8.0.0
 	nu-ansi-term@0.50.3
 	num-complex@0.4.6
 	num-conv@0.2.2
@@ -271,7 +320,10 @@ CRATES="
 	oorandom@11.1.5
 	opaque-debug@0.3.1
 	openssl-probe@0.2.1
+	openssl-src@300.6.1+3.6.3
+	openssl-sys@0.9.118
 	ordered-multimap@0.7.3
+	p256@0.13.2
 	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
@@ -280,6 +332,7 @@ CRATES="
 	pbjson-types@0.6.0
 	pbjson@0.6.0
 	pbkdf2@0.12.2
+	pbkdf2@0.13.0
 	percent-encoding@2.3.2
 	pest@2.8.7
 	pest_derive@2.8.7
@@ -290,10 +343,14 @@ CRATES="
 	phf_codegen@0.13.1
 	phf_generator@0.13.1
 	phf_shared@0.13.1
-	pin-project-lite@0.2.17
-	pkcs8@0.10.2
+	pin-project-internal@1.1.13
+	pin-project-lite@0.2.18
+	pin-project@1.1.13
+	pkcs8@0.11.0
 	pkg-config@0.3.33
 	poly1305@0.8.0
+	poly1305@0.9.1
+	polyval@0.6.2
 	portable-atomic-util@0.2.8
 	portable-atomic@1.15.0
 	potential_utf@0.1.5
@@ -302,6 +359,7 @@ CRATES="
 	precomputed-hash@0.1.1
 	prettyplease@0.2.37
 	primal-check@0.3.4
+	primeorder@0.13.6
 	proc-macro-crate@3.5.0
 	proc-macro-error-attr2@2.0.0
 	proc-macro-error2@2.0.1
@@ -320,14 +378,12 @@ CRATES="
 	quinn-proto@0.11.16
 	quinn-udp@0.5.15
 	quinn@0.11.11
-	quote@1.0.46
+	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
-	rand@0.10.2
+	rand@0.10.4
 	rand@0.8.6
-	rand@0.9.4
 	rand_chacha@0.3.1
-	rand_chacha@0.9.0
 	rand_core@0.10.1
 	rand_core@0.6.4
 	rand_core@0.9.5
@@ -339,21 +395,26 @@ CRATES="
 	readlock@0.1.11
 	realfft@3.5.0
 	redox_syscall@0.5.18
-	regex-automata@0.4.14
-	regex-syntax@0.8.11
-	regex@1.12.4
-	reqwest@0.13.4
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
+	reqwest@0.13.5
 	ring@0.17.14
 	rmp-serde@1.3.1
 	rmp@0.8.15
-	ruma-client-api@0.24.0
-	ruma-common@0.19.0
-	ruma-events@0.34.0
-	ruma-html@0.8.0
-	ruma-identifiers-validation@0.12.1
-	ruma-macros@0.19.0
-	ruma@0.16.0
-	rusqlite@0.37.0
+	ruma-client-api@0.26.0
+	ruma-common@0.21.0
+	ruma-events@0.36.0
+	ruma-federation-api@0.17.0
+	ruma-html@0.10.0
+	ruma-identifiers-validation@0.14.1
+	ruma-macros@0.20.3
+	ruma-signatures@0.23.0
+	ruma@0.18.0
+	rusqlite@0.41.1
+	rust-embed-impl@8.9.0
+	rust-embed-utils@8.9.0
+	rust-embed@8.9.0
 	rust-ini@0.21.3
 	rustc-hash@2.1.3
 	rustc_version@0.4.1
@@ -366,70 +427,85 @@ CRATES="
 	rustls-webpki@0.103.17
 	rustls@0.23.46
 	rustversion@1.0.22
+	safe_arch@0.7.4
+	salsa20@0.10.2
 	same-file@1.0.6
 	scan_fmt@0.2.6
 	schannel@0.1.29
 	scoped-tls@1.0.1
 	scopeguard@1.2.0
+	scrypt@0.11.0
 	sealed@0.6.0
+	sec1@0.7.3
+	secrecy@0.10.3
 	security-framework-sys@2.17.0
 	security-framework@3.7.0
+	self_cell@1.2.2
 	semver@1.0.28
 	serde-wasm-bindgen@0.6.5
-	serde@1.0.228
+	serde@1.0.229
 	serde_bytes@0.11.19
-	serde_core@1.0.228
-	serde_derive@1.0.228
+	serde_core@1.0.229
+	serde_derive@1.0.229
 	serde_html_form@0.4.1
-	serde_json@1.0.150
+	serde_json@1.0.154
 	serde_path_to_error@0.1.20
 	serde_spanned@1.1.1
+	serdect@0.4.3
 	sha1@0.10.7
 	sha2@0.10.9
+	sha2@0.11.3
+	sha3@0.10.9
 	sharded-slab@0.1.7
 	shlex@2.0.1
-	signature@2.2.0
+	signature@3.0.0
 	simd-adler32@0.3.9
 	simd_cesu8@1.1.1
 	simdutf8@0.1.5
-	similar@2.7.0
 	siphasher@1.0.3
 	slab@0.4.12
 	smallvec@1.15.2
+	smol_str@0.3.6
 	socket2@0.6.4
-	spki@0.7.3
+	spki@0.8.1
+	sqlcipher-src@419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
+	strass@0.2.2
 	strength_reduce@0.2.4
 	string-interner@0.15.0
 	string_cache@0.9.0
 	string_cache_codegen@0.6.1
+	strsim@0.11.1
 	subtle@2.6.1
 	syn@1.0.109
 	syn@2.0.118
+	syn@3.0.10
 	sync_wrapper@1.0.2
 	synstructure@0.13.2
 	tar@0.4.46
 	tempfile@3.27.0
 	tendril@0.5.0
 	thiserror-impl@1.0.69
-	thiserror-impl@2.0.18
+	thiserror-impl@2.0.21
 	thiserror@1.0.69
-	thiserror@2.0.18
+	thiserror@2.0.21
 	thread_local@1.1.9
 	time-core@0.1.9
-	time-macros@0.2.31
-	time@0.3.53
+	time-macros@0.2.32
+	time@0.3.55
 	tiny-keccak@2.0.2
+	tinystr@0.7.6
 	tinystr@0.8.3
 	tinyvec@1.11.0
 	tinyvec_macros@0.1.1
 	tokio-macros@2.7.0
 	tokio-rustls@0.26.4
-	tokio-stream@0.1.18
+	tokio-stream@0.1.19
 	tokio-tungstenite@0.24.0
-	tokio-util@0.7.18
-	tokio@1.52.3
+	tokio-util@0.7.20
+	tokio@1.54.1
+	toml@0.5.11
 	toml@1.1.2+spec-1.1.0
 	toml_datetime@1.1.1+spec-1.1.0
 	toml_edit@0.25.12+spec-1.1.0
@@ -455,46 +531,50 @@ CRATES="
 	transpose@0.2.3
 	try-lock@0.2.5
 	tungstenite@0.24.0
+	type-map@0.5.1
 	typenum@1.20.1
 	typewit@1.15.2
 	ucd-trie@0.1.7
-	ulid@1.2.1
+	ulid@3.0.0
+	unic-langid-impl@0.9.5
+	unic-langid@0.9.5
 	unicase@2.9.0
 	unicode-ident@1.0.24
-	unicode-normalization@0.1.25
+	unicode-normalization@0.1.26
 	unicode-segmentation@1.13.3
 	unicode-xid@0.2.6
 	universal-hash@0.5.1
+	universal-hash@0.6.1
 	untrusted@0.9.0
-	url@2.5.8
-	urlencoding@2.1.3
+	url@2.5.9
 	utf-8@0.7.6
 	utf8_iter@1.0.4
-	uuid@1.23.4
+	uuid@1.29.3
 	valuable@0.1.1
 	vcpkg@0.2.15
 	version_check@0.9.5
-	vodozemac@0.10.0
+	vodozemac@0.11.2
 	walkdir@2.5.0
 	want@0.3.1
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.4+wasi-0.2.12
-	wasm-bindgen-futures@0.4.76
-	wasm-bindgen-macro-support@0.2.126
-	wasm-bindgen-macro@0.2.126
-	wasm-bindgen-shared@0.2.126
-	wasm-bindgen-test-macro@0.3.76
-	wasm-bindgen-test-shared@0.2.126
-	wasm-bindgen-test@0.3.76
-	wasm-bindgen@0.2.126
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen-test-macro@0.3.80
+	wasm-bindgen-test-shared@0.2.130
+	wasm-bindgen-test@0.3.80
+	wasm-bindgen@0.2.130
 	wasm-streams@0.5.0
 	wasm_evt_listener@0.1.0
-	web-sys@0.3.103
+	web-sys@0.3.107
 	web-time@1.1.0
 	web_atoms@0.2.5
 	webpki-root-certs@1.0.8
 	webpki-roots@0.26.11
 	webpki-roots@1.0.8
+	wide@0.7.33
 	wildmatch@2.6.1
 	winapi-util@0.1.11
 	windows-core@0.62.2
@@ -519,6 +599,7 @@ CRATES="
 	wit-bindgen@0.57.1
 	writeable@0.6.3
 	x25519-dalek@2.0.1
+	x25519-dalek@3.0.0
 	xattr@1.6.1
 	xxhash-rust@0.8.16
 	yoke-derive@0.8.2
@@ -527,11 +608,12 @@ CRATES="
 	zerocopy@0.8.52
 	zerofrom-derive@0.1.7
 	zerofrom@0.1.8
-	zeroize@1.9.0
+	zeroize@1.9.2
 	zeroize_derive@1.5.0
 	zerotrie@0.2.4
 	zerovec-derive@0.11.3
 	zerovec@0.11.6
+	zlib-rs@0.6.7
 	zmij@1.0.21
 "
 
@@ -540,27 +622,29 @@ RUST_MIN_VER="1.98.0"
 inherit cargo cmake xdg optfeature
 
 DESCRIPTION="Lightning - a native Qt 6/QML Matrix desktop client"
-HOMEPAGE="https://www.lightning-matrix.org/ https://github.com/Mizerd/lightning"
+HOMEPAGE="https://www.lightning-matrix.org/ https://github.com/lightning-matrix/lightning"
 SRC_URI="
-	https://github.com/Mizerd/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/lightning-matrix/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
-RELEASE_COMMIT="2b63840bf06db13010726628d5d6a8e2c165aa0a" #Don't forget to update this
+RELEASE_COMMIT="8233cdb2dea045c281f07d89e2e16f8ff8a68fb0" #Don't forget to update this
 
 LICENSE="|| ( Apache-2.0 MIT ) GPL-3+ BSD"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MIT
-	MPL-2.0 MPL-2.0 Unicode-3.0 ZLIB
+	Apache-2.0 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0
+	MPL-2.0 Unicode-3.0 WTFPL-2 ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+rnnoise deepfilter keyring test"
+IUSE="+rnnoise deepfilter +keyring test"
 RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
 	virtual/zlib
+	dev-db/sqlcipher
+	dev-libs/openssl:0=
 	>=dev-qt/qtbase-6.11:6=[network,gui,ssl,sql,widgets]
 	>=dev-qt/qtmultimedia-6.11:6=
 	>=dev-qt/qtdeclarative-6.11:6=
@@ -593,6 +677,15 @@ BDEPEND="
 	virtual/pkgconfig
 	>=dev-qt/qttools-6.11:6=
 "
+
+src_prepare() {
+	default
+	sed -i 's|^sqlcipher = \["rusqlite/bundled-sqlcipher"\]$|sqlcipher = ["rusqlite/sqlcipher"]|' \
+		"${S}"/rust/Cargo.toml || die
+	sed -i 's/"sqlite", "bundled-sqlite",/"sqlite",/' "${S}"/rust/Cargo.toml || die
+	sed -i 's|^vendored-openssl = \["sqlcipher", "rusqlite/bundled-sqlcipher-vendored-openssl"\]$|vendored-openssl = ["sqlcipher"]|' \
+		"${S}"/rust/Cargo.toml || die
+}
 
 src_configure() {
 	local mycmakeargs=(
