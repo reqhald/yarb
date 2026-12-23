@@ -652,7 +652,7 @@ COMMON_DEPEND="
 	>=dev-qt/qtimageformats-6.11:6=
 	keyring? ( app-crypt/libsecret:= )
 	rnnoise? ( >=media-libs/rnnoise-0.2 )
-	ocr? ( app-text/tesseract:0/= media-libs/leptonica:0/= )
+	ocr? ( app-text/tesseract:0= )
 	whisper? ( >=app-accessibility/whisper-cpp-1.9.2 )
 	llama? ( sci-ml/llama-cpp )
 "
