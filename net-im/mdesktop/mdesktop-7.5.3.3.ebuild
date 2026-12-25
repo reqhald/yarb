@@ -42,7 +42,7 @@ LICENSE="Apache-2.0 BSD GPL-3-with-openssl-exception ISC LGPL-2+"
 # Dependent crate licenses
 LICENSE+=" MIT Unicode-3.0"
 SLOT="0"
-#KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64"
 REQUIRED_USE="?? ( qtwebengine webkit )"
 IUSE="dbus enchant +fonts screencast wayland qtwebengine webkit +X"
 
