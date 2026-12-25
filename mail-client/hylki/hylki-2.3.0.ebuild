@@ -554,6 +554,8 @@ CRATES="
 	zvariant_utils@2.1.0
 	zvariant_utils@4.2.0
 "
+RUST_MIN_VER="1.95.0"
+
 inherit cargo desktop xdg
 
 DESCRIPTION="Clean, fast, GNOME-native email client"
