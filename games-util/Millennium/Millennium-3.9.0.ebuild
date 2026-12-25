@@ -86,8 +86,6 @@ DESCRIPTION="Open-source modding framework for Steam Client themes and plugins"
 HOMEPAGE="https://steambrew.app/"
 
 MY_PV="${PV//_beta/-beta.}"
-# bun workspace deps tarball: prebuilt by the bun-dist workflow on the
-# reqhald/Millennium fork, published as a release asset per upstream tag.
 SRC_URI="
 	https://github.com/SteamClientHomebrew/${PN}/archive/v${MY_PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/reqhald/Millennium/releases/download/v${MY_PV}/${P}-bun-node_modules.tar.zst
@@ -118,16 +116,20 @@ DEPEND="${RDEPEND}"
 
 BDEPEND="
 	app-arch/zstd
+	dev-build/corrosion
 	dev-cpp/nlohmann_json
 	dev-lang/bun-bin
 	virtual/pkgconfig
 	x11-libs/libXtst
 "
 
+PATCHES=(
+	"${FILESDIR}/Millennium-3.9.0-use-system-corrosion.patch"
+)
+
 src_prepare() {
 	# Portage's unpack does not know .tar.zst, so the default
-	# cargo_src_unpack skips the deps tarball; extract the prebuilt bun
-	# workspace deps into ${S} here, before the TypeScript builds.
+	# cargo_src_unpack skips the deps tarball
 	tar --zstd -xf "${DISTDIR}/${P}-bun-node_modules.tar.zst" -C "${S}" || die "bun node_modules unpack failed"
 	cmake_src_prepare
 	# The TS bundles must exist before configure: generate_virtfs.cmake embeds
@@ -175,7 +177,4 @@ pkg_postinst() {
 	elog "To enable Millennium, link the x64 preload shim into your Steam"
 	elog "installation, then restart Steam. "
 	elog "  ln -sf /run/host/usr/lib/millennium/libmillennium_bootstrap_x64.so ~/.steam/steam/steamrt64/libXtst.so.6"
-	elog
-	elog "Plugin frontends are partly broken on the SteamRT3 client; that is"
-	elog "upstream's state on this branch, independent of this package."
 }

@@ -1,0 +1,14 @@
+--- a/src/instrumentation/loopback/CMakeLists.txt
++++ b/src/instrumentation/loopback/CMakeLists.txt
+@@ -2,9 +2,8 @@
+ project(hhx64 C CXX)
+ include(${MILLENNIUM_BASE}/scripts/cmake/millennium_version.cmake)
+ 
+-include(FetchContent)
+-FetchContent_Declare(Corrosion URL "${MILLENNIUM_BASE}/thirdparty/corrosion-v0.6.1.tar.gz" DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+-FetchContent_MakeAvailable(Corrosion)
++# Use the system-installed Corrosion (Gentoo: dev-build/corrosion).
++find_package(Corrosion REQUIRED)
+ 
+ string(TIMESTAMP CURRENT_YEAR "%Y")
+ set(VERSION_COMPANY      "Steam Homebrew")
