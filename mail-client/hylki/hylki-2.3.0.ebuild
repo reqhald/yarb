@@ -21,6 +21,7 @@ CRATES="
 	ar_archive_writer@0.5.2
 	argon2@0.5.3
 	ascii-canvas@4.0.0
+	ashpd@0.14.3
 	async-broadcast@0.7.2
 	async-channel@1.9.0
 	async-channel@2.5.0
@@ -44,7 +45,7 @@ CRATES="
 	bindgen@0.72.1
 	bit-set@0.11.1
 	bit-vec@0.10.2
-	bitflags@2.13.0
+	bitflags@2.13.2
 	blake2@0.10.6
 	block-buffer@0.10.4
 	block-buffer@0.12.2
@@ -140,9 +141,9 @@ CRATES="
 	form_urlencoded@1.2.3
 	fragile@2.1.0
 	futures-channel@0.3.32
-	futures-core@0.3.32
+	futures-core@0.3.34
 	futures-executor@0.3.32
-	futures-io@0.3.32
+	futures-io@0.3.34
 	futures-lite@2.6.1
 	futures-macro@0.3.32
 	futures-sink@0.3.32
@@ -156,6 +157,7 @@ CRATES="
 	generic-array@0.14.7
 	gethostname@1.1.0
 	getrandom@0.2.17
+	getrandom@0.3.4
 	getrandom@0.4.3
 	gettext-rs@0.8.0
 	gettext-sys@0.27.0
@@ -217,13 +219,16 @@ CRATES="
 	lalrpop-util@0.23.2
 	lalrpop@0.23.2
 	lazy_static@1.5.0
+	lber@0.5.1
+	ldap3@0.12.1
 	lettre@0.11.26
 	libadwaita-sys@0.7.2
 	libadwaita@0.7.2
 	libbz2-rs-sys@0.2.7
-	libc@0.2.186
+	libc@0.2.192
 	libdbus-sys@0.2.7
 	libloading@0.8.9
+	libm@0.2.16
 	libredox@0.1.17
 	libsqlite3-sys@0.30.1
 	link-section@0.19.4
@@ -254,6 +259,7 @@ CRATES="
 	nom@7.1.3
 	nom@8.0.0
 	nu-ansi-term@0.50.3
+	num-bigint-dig@0.9.1
 	num-bigint@0.4.6
 	num-complex@0.4.6
 	num-integer@0.1.46
@@ -268,6 +274,7 @@ CRATES="
 	object@0.37.3
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
+	oo7@0.7.3
 	openpgp-cert-d@0.3.5
 	openssl-macros@0.1.1
 	openssl-probe@0.2.1
@@ -316,10 +323,14 @@ CRATES="
 	quick-xml@0.41.0
 	quote@1.0.46
 	quoted_printable@0.5.2
+	r-efi@5.3.0
 	r-efi@6.0.0
 	rand@0.8.6
+	rand@0.9.5
 	rand_chacha@0.3.1
+	rand_chacha@0.9.0
 	rand_core@0.6.4
+	rand_core@0.9.5
 	redox_syscall@0.5.18
 	redox_users@0.4.6
 	ref-cast-impl@1.0.27
@@ -360,6 +371,7 @@ CRATES="
 	sequoia-openpgp@2.6.0
 	sequoia-wot@0.15.4
 	serde@1.0.228
+	serde_bytes@0.11.19
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_derive_internals@0.30.0
@@ -382,7 +394,7 @@ CRATES="
 	siphasher@1.0.3
 	slab@0.4.12
 	smallvec@1.15.2
-	socket2@0.6.4
+	socket2@0.6.7
 	soup3-sys@0.7.0
 	soup3@0.7.0
 	spin@0.9.8
@@ -417,7 +429,7 @@ CRATES="
 	tokio-native-tls@0.3.1
 	tokio-stream@0.1.19
 	tokio-util@0.7.20
-	tokio@1.52.3
+	tokio@1.54.2
 	toml@0.8.23
 	toml@1.1.2+spec-1.1.0
 	toml_datetime@0.6.11
@@ -454,6 +466,7 @@ CRATES="
 	version_check@0.9.5
 	walkdir@2.5.1
 	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
 	wasm-bindgen-macro-support@0.2.126
 	wasm-bindgen-macro@0.2.126
 	wasm-bindgen-shared@0.2.126
@@ -502,6 +515,7 @@ CRATES="
 	windows_x86_64_msvc@0.52.6
 	winnow@0.7.15
 	winnow@1.0.3
+	wit-bindgen@0.57.1
 	writeable@0.6.3
 	xdg-home@1.3.0
 	xml5ever@0.39.0
@@ -510,10 +524,13 @@ CRATES="
 	yoke@0.8.3
 	zbus@4.4.0
 	zbus@5.19.0
+	zbus@6.3.0
 	zbus_macros@4.4.0
 	zbus_macros@5.19.0
+	zbus_macros@6.8.0
 	zbus_names@3.0.0
 	zbus_names@4.3.4
+	zbus_utils@6.2.0
 	zcheapstr@1.1.0
 	zerocopy-derive@0.8.52
 	zerocopy@0.8.52
@@ -524,8 +541,12 @@ CRATES="
 	zerotrie@0.2.4
 	zerovec-derive@0.11.3
 	zerovec@0.11.6
+	zgvariant@2.0.0
+	zgvariant_derive@2.0.0
 	zip@9.1.3
 	zmij@1.0.21
+	zocket@0.2.1
+	zruntime@0.2.5
 	zvariant@4.2.0
 	zvariant@5.15.0
 	zvariant_derive@4.2.0
