@@ -15,6 +15,7 @@
 		<flag name="server">HTTP server: OpenAI-compatible API, auth and the event hub (Go build tag http). Not needed for the CLI or for calling model providers.</flag>
 		<flag name="swarm">Swarm node relay (Go build tag swarm).</flag>
 		<flag name="telegram">Telegram gateway channel (Go build tag gateway.telegram).</flag>
+		<flag name="computeruse">Build native computer-use tools (Go build tag computeruse).</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">coddy-project/coddy-agent</remote-id>

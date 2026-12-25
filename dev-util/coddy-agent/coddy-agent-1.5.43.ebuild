@@ -15,7 +15,7 @@ S="${WORKDIR}/${P}"
 LICENSE="Apache-2.0 BSD BSD-2 MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="+browser +cli +cron +memory +metrics +pachca +server +swarm +telegram"
+IUSE="+browser +cli +cron +memory +metrics +pachca +server +swarm +telegram computeruse"
 RESTRICT="test"
 
 BDEPEND=">=dev-lang/go-1.26.0"
