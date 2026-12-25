@@ -319,7 +319,7 @@ LICENSE="Apache-2.0 GPL-3 GPL-3+ MIT"
 LICENSE+=" Apache-2.0 BSD MIT MPL-2.0 Unicode-3.0"
 
 SLOT="0"
-#KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64"
 
 src_prepare() {
 	# Name the checkouts the way the prepare stage does, so the umbrella
