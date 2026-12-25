@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reqhald@disroot.org</email>
+		<name>reqhald</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">CoderDayton/nightcap-mac</remote-id>
+	</upstream>
+	<use>
+		<flag name="kde">Blur the desktop behind the see-through launcher on KDE Plasma older than 6.7, through KWin's own blur (kde-frameworks/kwindowsystem)</flag>
+		<flag name="keyring">Store the Roblox sign-in in the desktop keyring via app-crypt/libsecret instead of a private file</flag>
+		<flag name="vr">OpenXR VR support; needs the OpenXR headers at build time and loads the OpenXR loader when VR is on</flag>
+		<flag name="webview">The WebKitGTK helper behind the client's in-app browser (net-libs/webkit-gtk)</flag>
+	</use>
+</pkgmetadata>

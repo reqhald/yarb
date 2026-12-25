@@ -1,0 +1,114 @@
+diff --git a/src/darwin/libsystem/errno.h b/src/darwin/libsystem/errno.h
+index 9df1dd5..6cdba86 100644
+--- a/src/darwin/libsystem/errno.h
++++ b/src/darwin/libsystem/errno.h
+@@ -50,33 +50,22 @@ auto host_call(F f) {
+ }
+ 
+ // Copies errno a host call sets into Darwin's errno; success leaves it alone.
++//
++// A member template instead of partial specializations on the function
++// pointer type: Clang 23 matches both the plain and the noexcept pattern
++// for a noexcept host function (glibc marks most of them __THROW), which
++// made ErrnoCall<&f> ambiguous there. Deducing the arguments at the call
++// keeps a single definition that both compilers accept.
+ template <auto F>
+-struct ErrnoCall;
+-
+-template <typename R, typename... A, R (*F)(A...)>
+-struct ErrnoCall<F> {
+-    static R call(A... args) {
+-        errno = 0;
+-        if constexpr (std::is_void_v<R>) {
+-            F(args...);
+-            store_host_errno();
+-        } else {
+-            R result = F(args...);
+-            store_host_errno();
+-            return result;
+-        }
+-    }
+-};
+-
+-template <typename R, typename... A, R (*F)(A...) noexcept>
+-struct ErrnoCall<F> {
+-    static R call(A... args) {
++struct ErrnoCall {
++    template <typename... A>
++    static decltype(auto) call(A... args) {
+         errno = 0;
+-        if constexpr (std::is_void_v<R>) {
++        if constexpr (std::is_void_v<decltype(F(args...))>) {
+             F(args...);
+             store_host_errno();
+         } else {
+-            R result = F(args...);
++            auto result = F(args...);
+             store_host_errno();
+             return result;
+         }
+diff --git a/src/darwin/libsystem/file.cc b/src/darwin/libsystem/file.cc
+index 9accbeb..143932e 100644
+--- a/src/darwin/libsystem/file.cc
++++ b/src/darwin/libsystem/file.cc
+@@ -507,6 +507,10 @@ int darwin_removexattr(const char* path, const char* name, int options) {
+ 
+ int darwin_fsctl(const char*, unsigned long, void*, unsigned) { return darwin_error(abi::DARWIN_ENOTSUP); }
+ 
++int darwin_utime(const char* path, const struct utimbuf* times) {
++    return ErrnoCall<&::utime>::call(path, times);
++}
++
+ }  // namespace
+ 
+ void register_file(loader::HostLibrary& library) {
+@@ -534,7 +538,7 @@ void register_file(loader::HostLibrary& library) {
+     define(library, "_fchmodat", &darwin_fchmodat);
+     define(library, "_realpath$DARWIN_EXTSN", &darwin_realpath);
+     define(library, "_pathconf", &darwin_pathconf);
+-    define(library, "_utime", &ErrnoCall<&::utime>::call);
++    define(library, "_utime", &darwin_utime);
+     define(library, "_utimes", &darwin_utimes);
+     define(library, "_lutimes", &darwin_lutimes);
+     define(library, "_futimes", &darwin_futimes);
+diff --git a/src/darwin/libsystem/memory.cc b/src/darwin/libsystem/memory.cc
+index 4af1540..f9314b1 100644
+--- a/src/darwin/libsystem/memory.cc
++++ b/src/darwin/libsystem/memory.cc
+@@ -57,16 +57,32 @@ int darwin_msync(void* address, std::size_t length, int flags) {
+     return ErrnoCall<&::msync>::call(address, length, generated::msync_to_host(flags));
+ }
+ 
++int darwin_munmap(void* address, std::size_t length) {
++    return ErrnoCall<&::munmap>::call(address, length);
++}
++
++int darwin_mprotect(void* address, std::size_t length, int protection) {
++    return ErrnoCall<&::mprotect>::call(address, length, protection);
++}
++
++int darwin_mlock(const void* address, std::size_t length) {
++    return ErrnoCall<&::mlock>::call(address, length);
++}
++
++int darwin_munlock(const void* address, std::size_t length) {
++    return ErrnoCall<&::munlock>::call(address, length);
++}
++
+ }
+ 
+ void register_memory(loader::HostLibrary& library) {
+     define(library, "_mmap", &darwin_mmap);
+-    define(library, "_munmap", &ErrnoCall<&::munmap>::call);
+-    define(library, "_mprotect", &ErrnoCall<&::mprotect>::call);
++    define(library, "_munmap", &darwin_munmap);
++    define(library, "_mprotect", &darwin_mprotect);
+     define(library, "_madvise", &darwin_madvise);
+     define(library, "_msync", &darwin_msync);
+-    define(library, "_mlock", &ErrnoCall<&::mlock>::call);
+-    define(library, "_munlock", &ErrnoCall<&::munlock>::call);
++    define(library, "_mlock", &darwin_mlock);
++    define(library, "_munlock", &darwin_munlock);
+ }
+ 
+ }
