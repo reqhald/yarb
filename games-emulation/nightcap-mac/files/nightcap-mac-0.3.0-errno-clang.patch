@@ -48,12 +48,12 @@ index 9df1dd5..6cdba86 100644
              return result;
          }
 diff --git a/src/darwin/libsystem/file.cc b/src/darwin/libsystem/file.cc
-index 9accbeb..143932e 100644
+index d7e8249..7054963 100644
 --- a/src/darwin/libsystem/file.cc
 +++ b/src/darwin/libsystem/file.cc
-@@ -507,6 +507,10 @@ int darwin_removexattr(const char* path, const char* name, int options) {
- 
- int darwin_fsctl(const char*, unsigned long, void*, unsigned) { return darwin_error(abi::DARWIN_ENOTSUP); }
+@@ -668,6 +668,10 @@ int darwin_clonefile(const char* source, const char* dest, std::uint32_t flags)
+     });
+ }
  
 +int darwin_utime(const char* path, const struct utimbuf* times) {
 +    return ErrnoCall<&::utime>::call(path, times);
@@ -62,7 +62,7 @@ index 9accbeb..143932e 100644
  }  // namespace
  
  void register_file(loader::HostLibrary& library) {
-@@ -534,7 +538,7 @@ void register_file(loader::HostLibrary& library) {
+@@ -699,7 +703,7 @@ void register_file(loader::HostLibrary& library) {
      define(library, "_fchmodat", &darwin_fchmodat);
      define(library, "_realpath$DARWIN_EXTSN", &darwin_realpath);
      define(library, "_pathconf", &darwin_pathconf);
@@ -72,10 +72,10 @@ index 9accbeb..143932e 100644
      define(library, "_lutimes", &darwin_lutimes);
      define(library, "_futimes", &darwin_futimes);
 diff --git a/src/darwin/libsystem/memory.cc b/src/darwin/libsystem/memory.cc
-index 4af1540..f9314b1 100644
+index 8b99b46..46d298f 100644
 --- a/src/darwin/libsystem/memory.cc
 +++ b/src/darwin/libsystem/memory.cc
-@@ -57,16 +57,32 @@ int darwin_msync(void* address, std::size_t length, int flags) {
+@@ -57,18 +57,34 @@ int darwin_msync(void* address, std::size_t length, int flags) {
      return ErrnoCall<&::msync>::call(address, length, generated::msync_to_host(flags));
  }
  
@@ -104,6 +104,8 @@ index 4af1540..f9314b1 100644
 +    define(library, "_munmap", &darwin_munmap);
 +    define(library, "_mprotect", &darwin_mprotect);
      define(library, "_madvise", &darwin_madvise);
+     // libsyscall's alias of madvise: same advice values, -1 and errno on failure.
+     define(library, "_posix_madvise", &darwin_madvise);
      define(library, "_msync", &darwin_msync);
 -    define(library, "_mlock", &ErrnoCall<&::mlock>::call);
 -    define(library, "_munlock", &ErrnoCall<&::munlock>::call);
@@ -112,3 +114,47 @@ index 4af1540..f9314b1 100644
  }
  
  }
+diff --git a/src/darwin/libsystem/unix_extras.cc b/src/darwin/libsystem/unix_extras.cc
+index ba89c5e..c03b126 100644
+--- a/src/darwin/libsystem/unix_extras.cc
++++ b/src/darwin/libsystem/unix_extras.cc
+@@ -9,6 +9,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ 
++#include <cstddef>
+ #include <cwchar>
+ 
+ #include "errno.h"
+@@ -24,6 +25,18 @@ int darwin_dup(int fd) {
+     return copy;
+ }
+ 
++int darwin_setpgid(pid_t pid, pid_t pgid) {
++    return ErrnoCall<&::setpgid>::call(pid, pgid);
++}
++
++int darwin_chroot(const char* path) {
++    return ErrnoCall<&::chroot>::call(path);
++}
++
++int darwin_getentropy(void* buffer, std::size_t length) {
++    return ErrnoCall<&::getentropy>::call(buffer, length);
++}
++
+ }  // namespace
+ 
+ void register_unix_extras(loader::HostLibrary& library) {
+@@ -35,9 +48,9 @@ void register_unix_extras(loader::HostLibrary& library) {
+     define(library, "_daylight", &::daylight);
+     define(library, "_wcsncmp", &::wcsncmp);
+     define(library, "_dup", &darwin_dup);
+-    define(library, "_setpgid", &ErrnoCall<&::setpgid>::call);
+-    define(library, "_chroot", &ErrnoCall<&::chroot>::call);
+-    define(library, "_getentropy", &ErrnoCall<&::getentropy>::call);
++    define(library, "_setpgid", &darwin_setpgid);
++    define(library, "_chroot", &darwin_chroot);
++    define(library, "_getentropy", &darwin_getentropy);
+ }
+ 
+ }  // namespace nightcap::darwin

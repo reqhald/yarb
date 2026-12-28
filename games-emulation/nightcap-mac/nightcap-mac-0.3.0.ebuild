@@ -11,14 +11,8 @@ inherit cmake optfeature python-any-r1 xdg
 DESCRIPTION="Roblox on Linux through Roblox's macOS client"
 HOMEPAGE="https://coderdayton.github.io/nightcap/ https://github.com/CoderDayton/nightcap-mac"
 
-if [[ ${PV} == *9999* ]]; then
-	inherit git-r3
-	EGIT_REPO_URI="https://github.com/CoderDayton/${PN}"
-else
-	# I don't want to maintain stable releases
-	SRC_URI="https://github.com/CoderDayton/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64"
-fi
+SRC_URI="https://github.com/CoderDayton/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+KEYWORDS="~amd64"
 
 APPLE_TAGS=(
 	'xnu-12377.121.6'
@@ -81,19 +75,11 @@ BDEPEND="
 PATCHES=(
 	# Clang 23 rejects the ErrnoCall partial specializations as ambiguous
 	# (it matches the plain and the noexcept pattern for noexcept host
-	# functions); replace them with a member template and wrap the five
-	# address-taking uses. Verified against clang 23.1.8 and g++ 16.
-	"${FILESDIR}"/nightcap-mac-9999-errno-clang.patch
+	# functions); replace them with a member template and wrap the eight
+	# address-taking uses in file.cc, memory.cc and unix_extras.cc.
+	# Verified against clang 23.1.8 and g++ 16.
+	"${FILESDIR}"/nightcap-mac-0.3.0-errno-clang.patch
 )
-
-src_unpack() {
-	# git-r3 replaces the default src_unpack, so the tarball distfiles
-	# (Apple headers, LLVM sources) would never be extracted otherwise.
-	if declare -F git-r3_src_unpack >/dev/null; then
-		git-r3_src_unpack
-	fi
-	default
-}
 
 src_prepare() {
 	cmake_src_prepare
