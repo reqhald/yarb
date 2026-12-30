@@ -6,7 +6,7 @@ EAPI=8
 CRATES=""
 
 LLVM_COMPAT=( {19..22} )
-RUST_MIN_VER="1.87.0"
+RUST_MIN_VER="1.88.0"
 
 inherit cargo llvm-r2 optfeature shell-completion systemd
 
@@ -124,6 +124,7 @@ src_install() {
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
 
+	domenu resources/rs.bxt.niri.desktop
 	doicon -s scalable resources/niri.svg
 	doicon -s 256 resources/niri.png
 
