@@ -3,13 +3,7 @@
 
 EAPI=8
 
-CRATES="
-	libspa@0.10.0
-	libspa-sys@0.10.0
-	pipewire@0.10.0
-	pipewire-sys@0.10.0
-	portable-atomic@1.14.0
-"
+CRATES=""
 
 LLVM_COMPAT=( {19..22} )
 RUST_MIN_VER="1.87.0"
@@ -23,17 +17,15 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/niri-wm/niri.git"
 else
-	MY_LDINFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
 	SRC_URI="
 		https://github.com/niri-wm/niri/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 		https://github.com/niri-wm/niri/releases/download/v${PV}/${P}-vendored-dependencies.tar.xz
-		https://github.com/Smithay/libdisplay-info-rs/archive/${MY_LDINFO_COMMIT}.tar.gz -> libdisplay-info-rs-pr21.tar.gz
 		${CARGO_CRATE_URIS}
 	"
 	KEYWORDS="~amd64"
 
 	# used for version string
-	export NIRI_BUILD_COMMIT="8ed0da4"
+	export NIRI_BUILD_COMMIT="916ab0a"
 fi
 
 LICENSE="GPL-3+"
@@ -49,8 +41,6 @@ REQUIRED_USE="
 	systemd? ( dbus )
 "
 
-# The vendored libdisplay-info crates are swapped for libdisplay-info-rs
-# PR #21 in src_prepare, which builds against the system library >= 0.4.
 DEPEND="
 	dev-libs/glib:2
 	dev-libs/libinput:=
@@ -74,11 +64,6 @@ RDEPEND="
 BDEPEND="
 	screencast? ( $(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}') )
 "
-
-PATCHES=(
-	"${FILESDIR}"/${PN}-26.04-vendor_pipwire-0.10.0.patch # bug #979547 (backport #ef5b737)
-	"${FILESDIR}"/${PN}-26.04-32bit-atomic.patch # bug #979547
-)
 
 ECARGO_VENDOR="${WORKDIR}/vendor"
 
@@ -109,34 +94,7 @@ src_prepare() {
 		use dbus && cmd="dbus-run-session $cmd"
 		sed -i "s/niri-session/$cmd/" resources/niri.desktop || die
 	fi
-
-	# bug #979547
-	pushd "${ECARGO_VENDOR}/smithay" >/dev/null || die
-	eapply "${FILESDIR}/${PN}-26.04_vendor_smithay-0.7.0_32bit-time.patch"
-	eapply "${FILESDIR}/${PN}-26.04_vendor_smithay-0.7.0_32bit-atomic64.patch"
-	echo '{"files":{},"package":null}' > .cargo-checksum.json
-	popd >/dev/null || die
-
 	default
-
-	# The vendored libdisplay-info crates are a 0.3.0 snapshot from crates.io
-	# whose build script rejects media-libs/libdisplay-info >= 0.4. Patch them
-	# with the code from
-	# https://github.com/Smithay/libdisplay-info-rs/pull/21 (pinned to the
-	# commit in SRC_URI), which adds 0.4 support. The PR keeps the crate
-	# versions (libdisplay-info 0.3.0, libdisplay-info-sys 0.3.0,
-	# libdisplay-info-derive 0.1.1), so it applies without touching any
-	# version requirements, and cargo records the three crates as path
-	# dependencies in Cargo.lock. The sys crate auto-detects the system
-	# library version and enables the matching bindings (v0_4) at build time.
-	local ldi_pr="${WORKDIR}/libdisplay-info-rs-a2890463af474e4ec3f0037d54d53caba2b9f38b"
-	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
-
-		[patch.crates-io]
-		libdisplay-info = { path = "${ldi_pr}/libdisplay-info" }
-		libdisplay-info-sys = { path = "${ldi_pr}/libdisplay-info-sys" }
-		libdisplay-info-derive = { path = "${ldi_pr}/libdisplay-info-derive" }
-	EOF
 }
 
 src_configure() {
@@ -165,6 +123,9 @@ src_install() {
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
+
+	doicon -s scalable resources/niri.svg
+	doicon -s 256 resources/niri.png
 
 	if use dinit; then
 		insinto /etc/dinit.d/user

@@ -3,8 +3,7 @@
 
 EAPI=8
 
-CRATES="
-"
+CRATES=""
 
 LLVM_COMPAT=( {19..22} )
 RUST_MIN_VER="1.87.0"
@@ -18,18 +17,15 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/niri-wm/niri.git"
 else
-	MY_LDINFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
 	SRC_URI="
 		https://github.com/niri-wm/niri/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 		https://github.com/niri-wm/niri/releases/download/v${PV}/${P}-vendored-dependencies.tar.xz
-		https://github.com/Smithay/libdisplay-info-rs/archive/${MY_LDINFO_COMMIT}.tar.gz -> libdisplay-inf
-o-rs-pr21.tar.gz
 		${CARGO_CRATE_URIS}
 	"
 	KEYWORDS="~amd64"
 
 	# used for version string
-	export NIRI_BUILD_COMMIT="8ed0da4"
+	export NIRI_BUILD_COMMIT="916ab0a"
 fi
 
 LICENSE="GPL-3+"
@@ -81,10 +77,7 @@ pkg_setup() {
 src_unpack() {
 	if [[ ${PV} == 9999 ]]; then
 		git-r3_src_unpack
-		# cargo_live_src_unpack no longer cds into S
-		pushd "${S}" >/dev/null || die
 		cargo_live_src_unpack
-		popd >/dev/null || die
 	else
 		cargo_src_unpack
 	fi
@@ -102,25 +95,6 @@ src_prepare() {
 		sed -i "s/niri-session/$cmd/" resources/niri.desktop || die
 	fi
 	default
-
-	# The vendored libdisplay-info crates are a 0.3.0 snapshot from crates.io
-	# whose build script rejects media-libs/libdisplay-info >= 0.4. Patch them
-	# with the code from
-	# https://github.com/Smithay/libdisplay-info-rs/pull/21 (pinned to the
-	# commit in SRC_URI), which adds 0.4 support. The PR keeps the crate
-	# versions (libdisplay-info 0.3.0, libdisplay-info-sys 0.3.0,
-	# libdisplay-info-derive 0.1.1), so it applies without touching any
-	# version requirements, and cargo records the three crates as path
-	# dependencies in Cargo.lock. The sys crate auto-detects the system
-	# library version and enables the matching bindings (v0_4) at build time.
-	local ldi_pr="${WORKDIR}/libdisplay-info-rs-a2890463af474e4ec3f0037d54d53caba2b9f38b"
-	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
-
-		[patch.crates-io]
-		libdisplay-info = { path = "${ldi_pr}/libdisplay-info" }
-		libdisplay-info-sys = { path = "${ldi_pr}/libdisplay-info-sys" }
-		libdisplay-info-derive = { path = "${ldi_pr}/libdisplay-info-derive" }
-	EOF
 }
 
 src_configure() {
@@ -149,6 +123,9 @@ src_install() {
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
+
+	doicon -s scalable resources/niri.svg
+	doicon -s 256 resources/niri.png
 
 	if use dinit; then
 		insinto /etc/dinit.d/user
